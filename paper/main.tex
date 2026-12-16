@@ -1,0 +1,1206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{gray}{.16}
+\definecolor{slate}{gray}{.32}
+\hypersetup{pdftitle={When does a regular polygon behave like a disk?},
+ pdfauthor={Mack Grenfell},pdfsubject={A transition law for random smallest enclosing copies},
+ linkcolor=black,citecolor=black,urlcolor=black}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape When does a regular polygon behave like a disk?}
+\fancyhead[R]{\color{slate}\small\thepage}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\area}{\operatorname{area}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+\begingroup\centering
+{\fontsize{22}{26}\selectfont\bfseries\color{charcoal}
+When does a regular polygon\\ behave like a disk?\par}
+\vspace{8pt}{\large Mack Grenfell\par}
+\vspace{2pt}{\small 16 December 2026\par}
+\endgroup\vspace{12pt}
+\begingroup\small\leftskip=1.5em\rightskip=1.5em\noindent
+\textsc{Abstract.}
+Take $n$ independent uniform points in a regular $q$-gon. Does a
+smallest similar copy containing them fit inside the original?
+For a disk the limiting probability is $1/2$. For polygons with
+many sides, taking the sample limit first gives about $0.1463$.
+As both $n$ and $q$ grow, we determine the joint limit at every scale. A single continuous
+function of $2\pi^2n/q^2$ connects the two values. We compute the first correction at both ends. At each finite positive parameter, the limiting displacement, rotation and slack are independent conditional on fitting.\par\endgroup
+
+\section{Two limits and the scale between them}
+
+Let $K_q$ be a regular $q$-gon of inradius one. Given $n\ge2$
+independent uniform points in $K_q$, minimise the scale of a translated,
+rotated copy containing the sample. Write $P_n(K_q)$ for the probability
+that at least one minimising copy lies in $K_q$. The question for a fixed regular polygon was posed by Dan~\cite{Dan}
+after the disk calculation of abacaba~\cite{disk}.
+Jandhyala~\cite{J}
+gave a Poisson description for each fixed polygon and anticipated a
+difference between the two orders of limits. The two iterated limits and the joint limit $1/2$ for
+$n=o(q^2)$ were established in \cite{G}. Here we treat the regimes
+$n/q^2\to c>0$ and $n/q^2\to\infty$, including the first correction
+at both ends of the limiting curve.
+
+\begin{theorem}\label{th:main}
+Put $a_{n,q}=2\pi^2 n/q^2$. There is a continuous function $P$ on
+$[0,\infty]$, real analytic on $(0,\infty)$, such that
+\[
+ P_n(K_q)=P(a_{n,q})+o(1)\qquad (\min(n,q)\to\infty).
+\]
+With $L=17/192+(\log 2)/12$, its endpoint expansions are
+\[
+ \begin{aligned}
+ P(a)&=\tfrac12-\kappa a+o(a) &&(a\downarrow0),\\
+ P(a)&=L+L/a+o(a^{-1}) &&(a\to\infty).
+ \end{aligned}
+\]
+Here $\kappa=(45\log 2-28)/36=0.088656\ldots$ in the expansion at zero.
+\end{theorem}
+
+The expansions concern the limiting curve. They do not assert a
+uniform rate of approximation by finite polygons. The sequential
+result $P_n(K_q)\to P(a)$ whenever $\min(n,q)\to\infty$ and $a_{n,q}\to a$, proved below,
+implies the first display by compactness of $[0,\infty]$.
+
+The scale comes from two distances. The smallest relative radial depths
+among the sample points have order $1/n$.
+Over one face the radial function varies by order $1/q^2$.
+At comparable scales the phase within the face survives in the limit.
+We keep that phase as a mark on each arrival.
+
+\medskip
+\noindent\textbf{Two ways to see the change.}
+At the disk end, three boundary contacts determine the rotation
+to first order. At the polygon end, four contacts usually determine
+the copy. A change of supporting face allows a third point to do the
+work of two. The resulting gain in probability cancels a loss from
+nearly flat configurations. What survives at first order is a change
+in the space of copies that fit.
+
+\newpage
+\section{The limiting experiment}\label{sec:model}
+
+For a fixed body, Kabluchko, Marynych and Molchanov
+\cite[Theorem~4.1 and Corollary~4.3]{KMM} describe admissible
+transformations by Poisson half-spaces. Here the body changes,
+and the position within a face affects the response to rotation.
+
+Take a Poisson process of rate two on the positive half-line, with
+successive depths $z_i$. Independently mark each arrival with a uniform
+unit vector $u_i$ and a uniform phase $x_i\in[-1/2,1/2)$, all choices
+independent. Write $d(x)=\operatorname{dist}(x,\mathbb Z)$.
+
+For $0\le a<\infty$ maximise
+\begin{equation}\label{eq:critical}
+ F_a(v,t)=\min_i\big\{z_i+u_i\cdot v+
+                   a[d(x_i-t)^2-x_i^2]\big\}
+\end{equation}
+over $v\in\mathbb R^2$ and $t\in\mathbb R/\mathbb Z$. Use the centred
+representative $|t|\le1/2$. A trial is a success when the maximum
+$S_a$ is at least the following cost at a maximiser:
+\[
+ b_a(v,t)=|v|+a(|t|-t^2).
+\]
+When $a=0$ discard the rotation. At infinity the rotation is magnified
+to a real variable $w$. Use instead
+\[
+ F_\infty(v,w)=\min_i\{z_i+u_i\cdot v-2x_iw\},
+ \qquad b_\infty(v,w)=|v|+|w|.
+\]
+Write $P(a)$ for the probability of success in the corresponding
+experiment. All these maxima are attained. Their values and the fit
+events are measurable by the finite reduction below and compactness,
+or by testing a countable dense set with vanishing tolerances.
+
+The term $d(x_i-t)^2$ permits a change of nearest face. Dropping the
+wrap and keeping only a linear change of height gives the problem at
+infinity, which has no periodic phase in the optimisation. At finite
+positive $a$, one can still solve each truncated instance whose directions
+surround zero by linear programming. Subtract $at^2$ and use the minimum over $k=-1,0,1$ of
+the planes
+\[
+ z_i+u_i\cdot v+a\big[k^2-2kx_i+2(k-x_i)t\big].
+\]
+After maximising over $v$ the result is concave and piecewise affine
+in $t$, by projection of its polyhedral hypograph. Adding back $at^2$
+gives a convex function on each affine piece. Only endpoints of these
+pieces need be tested.
+
+\section{From a polygon to the marked process}\label{sec:limits}
+
+Use inradius one and write $h=2\pi/q$ and $A=a_{n,q}=nh^2/2$.
+Take the outward normals $e_j=(\cos jh,\sin jh)$, $0\le j<q$.
+The original polygon is given by $e_j\cdot y\le1$ for all $j$.
+Measure a rotation in units of $h$, a translation in units of $1/n$
+and a reduction in scale in the same units. Thus our candidate is
+\[
+     v/n+(1-s/n)R_{ht}K_q,\qquad -\tfrac12\le t\le\tfrac12 .
+\]
+The two endpoints give the same rotation of the polygon. A sample of
+positive diameter admits a minimum by compactness, and its optimal $s$
+belongs to $[0,n)$. The fitting event is measurable. Indeed, moving
+each observation by at most $r$ changes the minimum scale by at most $r$,
+since $K_q$ contains the unit disk. Compactness then makes the fitting
+event relatively closed on samples of positive diameter.
+
+\subsection*{Coupling the ordered points}
+Let $T_i$ be the successive arrivals of a Poisson process of rate one.
+Independently give them marks $(u_i,x_i)$ with independent uniform
+coordinates on the unit circle and $[-1/2,1/2)$, respectively.
+Take the limiting depths to be $z_i=T_i/2$. For $i\le n$, put
+\begin{equation}\label{eq:depth-coupling}
+ z_{ni}=n\left(1-\sqrt{1-T_i/T_{n+1}}\right),\qquad
+ x_{qi}=h^{-1}\arctan\big(2x_i\tan(h/2)\big).
+\end{equation}
+Take $j_i$ with $e_{j_i}$ nearest $u_i$, put
+$u_{qi}=R_{hx_{qi}}e_{j_i}$ and set
+\[
+     X_{ni}=\frac{1-z_{ni}/n}{\cos(hx_{qi})}\,u_{qi}.
+\]
+This gives a uniform sample ordered by increasing depth. Indeed, the
+index of the face is uniform. Within its sector the density of the
+angular coordinate $x$ is proportional to $\sec^2(hx)$ by polar area,
+which gives exactly the inverse transform in \eqref{eq:depth-coupling}.
+Independently, the square of the fraction of the radial distance to
+the boundary is uniform on $[0,1]$. Given $T_{n+1}$, the earlier
+arrivals divided by $T_{n+1}$ are the order statistics of $n$ uniforms
+by the constant conditional density on the ordered simplex.
+The strong law gives $T_{n+1}/n\to1$. Hence, for every fixed $i$,
+almost surely
+\[
+     (u_{qi},x_{qi},z_{ni})\longrightarrow(u_i,x_i,z_i).
+\]
+
+\subsection*{The two geometric tests}
+Write $e_j(t)=R_{ht}e_j$. Observation $i$ is enclosed precisely when
+$s\le G_{ni}(v,t)$, where
+\[
+  G_{ni}(v,t)=\min_j\{n(1-X_{ni}\cdot e_j(t))+v\cdot e_j(t)\}.
+\]
+Maximise $G_n=\min_{i\le n}G_{ni}$ to get the optimal $s$.
+At $v=0$ the nearest rotated normal gives exactly
+\begin{align}
+ G_{ni}(0,t)&=z_{ni}+(n-z_{ni})D_q(x_{qi},t),\label{eq:exactscore}\\
+ D_q(x,t)&=1-\frac{\cos(hd(x-t))}{\cos(hx)}
+   =\frac{h^2}2\big(d(x-t)^2-x^2\big)\big(1+O(h^2)\big).
+   \label{eq:relative}
+\end{align}
+The relative error is uniform, including at vanishing differences,
+by differentiating $y\mapsto\cos(h\sqrt y)$ on $[0,1/4]$ with the
+derivative extended at zero. In particular,
+$|d(x-t)^2-x^2|\le |t|$. This relative estimate matters when $A$
+is unbounded.
+
+For each fixed $i$ and bounded $v$ we have, uniformly in $t$,
+\begin{equation}\label{eq:translation}
+ G_{ni}(v,t)=G_{ni}(0,t)+u_i\cdot v+o(1).
+\end{equation}
+In fact, a normal attaining the translated minimum has scalar product
+with $u_{qi}$ at least $\cos(h/2)-2|v|/(n|X_{ni}|)$ by comparison
+with the nearest normal. Both normals tend to $u_i$, since
+$|X_{ni}|\to1$. Bounding the translated minimum with these two normals
+proves \eqref{eq:translation}.
+
+For containment of the copy in the original polygon, the support
+of $R_{ht}K_q$ along each $e_j$ is the same. The nearest vertex gives
+\[
+ H_q(t)=\frac{\cos(h(1/2-|t|))}{\cos(h/2)}
+       =1+\frac{h^2}2(|t|-t^2)\big(1+O(h^2)\big).
+\]
+The exact fit test is therefore
+\begin{equation}\label{eq:fit-test}
+ s\ge B_n(v,t):=
+     \frac{\max_j v\cdot e_j+n(H_q(t)-1)}{H_q(t)} .
+\end{equation}
+In particular, for bounded $|v|+A|t|$ this threshold is
+$|v|+A(|t|-t^2)+o(1)$ uniformly.
+
+\subsection*{A common finite set of constraints}
+Partition the unit circle into five equal arcs. In each arc select
+the first arrival with $3/8<x_i<1/2$ and the first with
+$-1/2<x_i<-3/8$. All ten arrive almost surely. Write $M$ for the
+largest of their depths. For any $v,t$, take the selected point in
+the arc containing $-v/|v|$ whose phase has the sign of $t$, breaking
+ties arbitrarily and choosing any arc for $v=0$. Then
+\[
+  u_i\cdot v\le-\cos(2\pi/5)|v|,\qquad
+  d(x_i-t)^2-x_i^2=t^2-2x_it\le-|t|/4 .
+\]
+Thus for all finite $a\ge0$ the limiting score satisfies
+\begin{equation}\label{eq:anchors}
+  F_a(v,t)\le M-\tfrac14(|v|+a|t|).
+\end{equation}
+For $F_\infty(v,w)$ the same bound holds with $|w|$ in place of
+$a|t|$, using the sign of $w$. The origin has positive score.
+Every maximiser must therefore have $|v|+a|t|\le4M$ or
+$|v|+|w|\le4M$, respectively. On these compact sets constraints with
+$z_i>5M$ have score greater than $M$, so the maximum exists and
+only finitely many observations matter.
+
+This argument also bounds the exact polygon optimisers. For all
+large $n,q$ the chosen phases $x_{qi}$ retain their signs and have
+absolute value greater than $3/8$. For the selected observation use
+the rotated normal nearest $u_{qi}$, whose difference from $u_i$
+tends uniformly in $t$ to zero. Equations
+\eqref{eq:exactscore}--\eqref{eq:relative} and $z_{ni}\to z_i$
+then give
+\[
+   G_n(v,t)\le2M-\tfrac18(|v|+A|t|).
+\]
+This upper bound holds for all $v$, including unbounded translations,
+because we have used a particular normal. Since $G_n(0,0)\ge0$,
+every maximiser has $|v|+A|t|\le16M$. Conversely every observation,
+regardless of depth, satisfies
+\[
+     G_{ni}(v,t)\ge z_{ni}-2A|t|-|v|
+\]
+by \eqref{eq:relative}. Consequently the maximisation can be restricted
+to a finite initial segment independent of $n,q$. More generally, on
+any fixed bounded range of $|v|+A|t|$ it suffices to take an index
+with $z_i$ larger than twice the range bound plus $2M$ and use the
+ordering and convergence of depths.
+
+\subsection*{Passage to the maximum and to the event}
+If $A\to a<\infty$, the scores $G_n$ and thresholds $B_n$ converge
+uniformly on compact sets to $F_a$ and $b_a$, respectively, by the
+finite reduction and \eqref{eq:exactscore}--\eqref{eq:fit-test}.
+If $A\to\infty$, put $w=At$. On bounded $w$ every retained phase
+is eventually away from the wrap of the circle, since $|x_i|<1/2$
+almost surely. There
+\[
+   A\big(d(x_{qi}-w/A)^2-x_{qi}^2\big)
+                  =-2x_{qi}w+w^2/A .
+\]
+The transformed domains exhaust the real line, and the same uniform
+convergence holds to $F_\infty$ and $b_\infty$.
+
+It follows that the optimum scores converge almost surely to $S_a$.
+Indeed every sequence of maximisers has a convergent subsequence
+by the bounds above, and its limit beats or ties each fixed competitor.
+By Lemma~\ref{lem:unique} the limiting maximiser is unique for each fixed
+parameter, apart from the immaterial rotation when $a=0$.
+In that case the threshold also ignores the rotation. Thus even if
+the finite polygon has several minimisers, all their thresholds approach
+the same value, say $b_a^*$.
+
+Subtract $z_1$ from all depths. This leaves the maximisers unchanged
+and lowers the optimal score by $z_1$. The shifted process, including
+its marks, is independent of $z_1$, an exponential variable of rate
+two. Thus $S_a=b_a^*$ has probability zero. The indicators of fitting
+converge almost surely and
+\begin{equation}\label{eq:shift-fit}
+   P_n(K_q)\longrightarrow P(a)
+    =\mathbb E\exp\left[-2\big(b_a^*-(S_a-z_1)\big)_+\right].
+\end{equation}
+The same compactness proof on the limiting process itself shows
+continuity of $P$ on $[0,\infty]$. Indeed \eqref{eq:anchors} gives a
+common finite reduction, and for a parameter tending to infinity the
+change of variable $w=at$ gives the same linear limit. Uniqueness and
+avoidance of the fit boundary are needed only at the target parameter.
+
+Finally, by \cite[Theorems~2 and~7]{G} the two iterated limits are
+$1/2$ and $L$. For each $n$ choose $q_n\ge n$ with
+$|P_n(K_{q_n})-n/(2n-1)|<1/n$, using the disk limit in Theorem~7 of
+\cite{G}. To identify $P(\infty)$
+choose for each $q$ an $n_q\ge q^3$ with
+$|P_{n_q}(K_q)-p_q|<1/q$, where $p_q$ is the fixed-polygon limit.
+These two diagonals yield $P(0)=1/2$ and $P(\infty)=L$.
+Section~\ref{sec:direct} gives a direct calculation of both constants.
+
+\section{Why the optimal rotation is unique}
+
+At the critical scale the height as a function of rotation need
+not be concave. We recover the winning rotation by differentiating
+the \emph{value} of the problem with respect to the sampled points.
+
+\begin{lemma}\label{lem:unique}
+For each fixed $0<a<\infty$ the maximising pair $(v,t)$ is almost
+surely unique. At $a=0$ the translation is unique. In the problem at
+infinity both the translation and the rescaled rotation are unique.
+\end{lemma}
+\begin{proof}
+Consider first a finite set of points for which zero is interior to
+the convex hull of the slopes. The slopes are the vectors $u_i$ in
+the translation problem and $(u_i,-2x_i)$ in the problem at infinity.
+Almost surely no set of at most the ambient dimension of these vectors
+has zero in its convex hull. In the plane this excludes antipodes.
+In dimension three condition on the directions and use continuity of
+the marks $x_i$. The assertions hold simultaneously for all finite
+subsets of the cloud.
+
+In each linear endpoint problem, and at fixed $t$ for the translation problem, the active slopes at a maximum have zero in their convex
+hull, since otherwise strict separation gives an improving direction.
+By the preceding general position, zero is interior to that hull.
+Every nonzero displacement therefore lowers one of the active heights.
+This proves uniqueness for fixed $t$ and also settles the two endpoint
+problems.
+
+For a finite cloud and $0<a<\infty$, hold the directions fixed. The
+maximum $S_a$ is locally Lipschitz in all $(z_i,x_i)$, since each
+input height has this property uniformly in $v,t$. By Rademacher's
+theorem take a point of differentiability, as we may almost surely
+by absolute continuity. Denote the derivatives by $g_i$ in $z_i$
+and $h_i$ in $x_i$. Monotonicity and translation of all the heights
+give $g_i\ge0$ and $\sum_i g_i=1$. Perturbing $z_i$ by $u_i\cdot b$
+merely translates the optimiser. Thus $\sum_i g_i u_i=0$ and at least
+three $g_i$ are positive.
+
+At any winning $(v,t)$ and any index $i$ with $x_i-t\notin
+\mathbb Z+1/2$, keep this pair fixed. Vary $x_i$ and compensate
+in $z_i$ to keep its input height unchanged. The value of the
+maximum cannot decrease in either direction along this curve. Hence,
+writing $k$ for the nearest integer to $x_i-t$,
+\[
+ h_i=2a\big((x_i-t-k)-x_i\big)g_i=-2a(t+k)g_i .
+\]
+The phases are almost surely distinct, so each putative winner
+excludes at most one index by the half-integer condition. Two
+winners have a common usable index with $g_i>0$. The displayed ratio
+then identifies their rotations modulo one. Uniqueness of the
+translation finishes the finite proof.
+
+The localisation in \eqref{eq:anchors} reduces the infinite problem
+to a finite initial segment. For each deterministic segment length
+the depth and phase coordinates have a joint density. Intersecting the
+corresponding probability-one events avoids any conditioning on the
+chosen segment.
+\end{proof}
+
+\section{Analyticity and finite determination}\label{sec:analytic}
+
+For $a>0$ divide $z,v,S_a$ by $a$. This gives exactly the problem at
+parameter one with arrival rate $2a$. Let $P_k(a)$ use just the points
+up to depth $k$ in these new units, and set the indicator to zero if
+the directions do not surround zero. Consider the ten boxes in
+\eqref{eq:anchors}, now with depth at most $k/5$. Each has expected
+count $ak/100$. If all are occupied the remaining points above $k$
+are irrelevant. Thus for each integer $k\ge1$
+\begin{equation}\label{eq:cutoff}
+ |P(a)-P_k(a)|\le 10\exp(-ak/100).
+\end{equation}
+This gives finite-dimensional integrals with explicit error after
+also bounding the tail of a Poisson variable of mean $2ak$.
+Conditional on the count the unordered depths are independent uniforms
+on $[0,k]$.
+
+Each $P_k$ extends to an entire function by its Poisson series.
+Use the cloud up to $k+1$ for both indicators, ignoring its last unit
+for the shorter calculation. Taking absolute values of the series weights
+at $\zeta\in\mathbb C$ replaces the rate by $2|\zeta|$ and costs a
+factor $\exp(2(k+1)(|\zeta|-\Re\zeta))$. The indicators can differ only
+if one of the ten boxes is empty. Hence
+\[
+ |P_{k+1}(\zeta)-P_k(\zeta)|
+ \le10\exp\left(2(k+1)(|\zeta|-\Re\zeta)-|\zeta|k/100\right).
+\]
+The series of differences converges locally uniformly in
+$\Re\zeta>(199/200)|\zeta|$. In particular $P$ is real analytic
+at every positive argument.
+
+\section{The position of a successful copy}\label{sec:fitlaw}
+
+At the disk endpoint, the conditional density follows from the
+joint law of Henze~\cite[Theorem~5.5]{H}. We give a common argument
+that also applies when the rotation affects the optimum. Its translation has the same distribution throughout the
+transition. Write $(V,T,S_a)$ for the optimal parameters and
+$b_a(v,t)=|v|+c_a(t)$. When $a=\infty$ use $T$ for the rescaled
+rotation on $\mathbb R$ and $c_\infty(t)=|t|$. When $a=0$ omit the
+rotation altogether.
+
+\begin{theorem}\label{th:fitlaw}
+Given a successful fit, the translation $V$, rotation $T$ and slack
+$S_a-b_a(V,T)$ are independent. Their densities with respect to
+area, length and length, respectively, are
+\[
+  \frac{2}{\pi}e^{-2|v|},\qquad
+  \frac{e^{-2c_a(t)}}{\int e^{-2c_a(r)}\,dr},\qquad
+  2e^{-2y}\mathbf1_{\{y>0\}}.
+\]
+Here the rotation integral uses one period for $0<a<\infty$
+and the real line for $a=\infty$. In particular the conditional
+mean translation length is one. The conditional law of $S_a$ at the
+two endpoints is gamma of rate two and shape three at zero, shape
+four at infinity.
+\end{theorem}
+
+\begin{proof}
+Allow signed depths for the moment. For $g=(v,t,s)$ transform a point by
+\[
+  (u,x,z)\longmapsto
+    (u,x-t,z+u\cdot v+a[d(x-t)^2-d(x)^2]-s),
+\]
+where the phase is taken
+modulo one. At infinity leave $x$ fixed and add $u\cdot v-2xt-s$
+to the depth. At zero simply add $u\cdot v-s$. These transformations
+preserve the product intensity extended to all real depths. They
+compose by addition, since the squared-distance differences telescope.
+Consequently the optimiser of a transformed cloud is the original
+optimiser minus $g$.
+
+For $0\le t\le1/2$, the difference $d(x-t)^2-d(x)^2$ is piecewise
+affine in $x\in[-1/2,1/2]$. It increases up to $x=t-1/2$ and then
+decreases. Its maximum is $t-t^2$. Reflection handles negative $t$.
+Thus the depth increase before subtracting $s$ is at most $b_a(v,t)$,
+including at infinity by $|2x|\le1$. A strict fit requires every
+enclosed point to have positive depth.
+
+Denote the half-space of nonnegative depths by $D_0$ and its image by
+$D_g$. Let $\mu$ be the optimiser law for a Poisson process on $D_0$.
+Consider a Borel set $B$ of parameters such that both $B$ and $B+g$
+are contained in the strict fit region $s>b_a(v,t)$. For a cloud on
+$D_g$, the probability of an optimiser in $B$ is $\mu(B+g)$. Such an
+optimiser forces the cloud to lie in $D_0$ as well. Indeed the set of
+points enclosed by a parameter in $B$ is contained in $D_0$ by the
+fit condition. Conversely an optimiser in $B$ for a cloud on $D_0$
+forces all points into $D_g$, by the fit condition for $B+g$
+after applying the inverse transformation.
+
+The two events therefore have a common probability factor from the
+process on $D_0\cap D_g$, multiplied by the respective void probabilities
+outside the intersection. These omitted regions have finite intensity.
+Writing $\Lambda$ for intensity, we have
+\[
+   \Lambda(D_g\setminus D_0)-\Lambda(D_0\setminus D_g)=2s,
+   \qquad \mu(B+g)=e^{-2s}\mu(B).
+\]
+The first identity follows by integrating the change of the lower depth
+boundary. The terms involving $u$ and the phase difference have mean
+zero, as does the term $-2xt$ at infinity.
+
+Thus $e^{2s}\,d\mu$ agrees on any two translated sets inside the strict
+fit region. It is a constant multiple of volume there, as can also be
+seen by subdividing boxes in coordinate charts into equal cubes.
+The boundary has probability zero by the first-gap argument and the
+fit probability is positive by \eqref{eq:shift-fit}. Substituting
+$s=|v|+c_a(t)+y$ and normalising proves the density formulas.
+In polar coordinates $|V|$ has density $4r e^{-2r}$ for $r>0$.
+The endpoint laws follow by adding the independent gamma variables.
+\end{proof}
+
+\section{Stability at the two ends}\label{sec:rates}
+
+Use the same cloud for all parameters. In increasing order of arrival
+write $E=z_1$ and $r_i=z_i-E$. The shifted cloud consists of one
+marked point at zero and an independent marked process on $(0,\infty)$
+of rate two. It is independent of $E$, which is exponential of rate two.
+Use tildes for the objectives and scores with $r_i$ in place of $z_i$.
+The optimisers are unchanged. Write $v_0$, $(v_a,t_a)$ and
+$(v_\infty,w_\infty)$ for the optimisers, with $w_a=at_a$ for the
+centred representative. Put
+\[
+ B_0=|v_0|,\quad B_a=|v_a|+|w_a|-w_a^2/a,\quad
+ B_\infty=|v_\infty|+|w_\infty|.
+\]
+In case of ties use the least boundary among the maximisers.
+Conditioning on the shifted cloud gives
+\begin{equation}\label{eq:gaprate}
+ P(a)=\mathbb E\exp\{-2(B_a-\widetilde S_a)_+\}.
+\end{equation}
+The function of $B_a-\widetilde S_a$ here is $2$-Lipschitz.
+
+\paragraph{A common finite set.}
+Write $g_i=(u_i,-2x_i)$. Partition the circle into eight equal arcs.
+In each arc require one point with last coordinate of $g_i$ at
+least $3/4$ and one with that coordinate at most $-3/4$.
+Let $T$ be one plus the time by which the positive part of the shifted
+process has met all sixteen requirements. It has an exponential tail.
+Choosing the arc containing the direction opposite $v$ gives
+\[
+ \widetilde F_\infty(v,w)\le T-(|v|+|w|)/\sqrt2 .
+\]
+For $|w|\le a/2$,
+\begin{equation}\label{eq:unwraprate}
+ \widetilde F_a(v,w/a)\le
+ \widetilde F_\infty(v,w)+w^2/a
+ \le T-(|v|+|w|)/5.
+\end{equation}
+The first inequality follows by using the lift $x_i-w/a$ in each
+squared distance. All shifted scores are nonnegative by testing zero.
+Thus every optimiser lies in $|v|+|w|\le5T$, taking $w=0$ at zero.
+On this set only points of $J=\{i:r_i\le12T\}$ matter, since
+$d^2$ is $1$-Lipschitz on the circle and the first point gives an
+upper bound $5T$. This localisation also holds for the planar
+objective after adding arbitrary offsets of modulus at most $1/4$
+to its individual planes. Its maximum is at least $-1/4$ and it
+is bounded above by $T-|v|/\sqrt2+1/4$.
+
+Let $\mu$ be the law of $g_i$. For $k\ge1$ and a nonnegative function
+$b$ nondecreasing in its time argument, we will use
+\begin{equation}\label{eq:insert-rate}
+ \mathbb E\sum_{i_1,\ldots,i_k\in J}^{\ne}
+ b(T,g_{i_1},\ldots,g_{i_k})
+ \le \mathbb E\left[\big((24T)^k+k(24T)^{k-1}\big)
+       \int b(T,\mathbf g)\,d\mu^k(\mathbf g)\right].
+\end{equation}
+Indeed integrate the selected positive arrivals as extra points with
+measure $2\,dr\,d\mu$. This identity follows on a bounded interval
+by conditioning on the Poisson count and cancelling its falling
+factorial against the factorial in the Poisson mass. One may condition
+also on the exterior and then increase the interval. Removing the
+selected points can only increase $T$, so use that larger time both
+in $b$ and in the cutoff $12T$. The second term allows one of the
+$k$ points to be the independent point at zero.
+
+\begin{lemma}\label{lem:zero}
+There is an integrable random variable $Z$ depending only on the
+shifted cloud such that for every $0<a\le1$ and every maximising
+pair,
+\[
+  |v_a-v_0|\le aZ,\qquad 0\le S_a-S_0\le a/4 .
+\]
+In particular $|P(a)-P(0)|=O(a)$.
+\end{lemma}
+\begin{proof}
+The score bounds follow by taking $t=0$ and by $0\le d^2\le1/4$.
+Fix $t$ and vary the offsets
+$\lambda[d(x_i-t)^2-x_i^2]$ from $\lambda=0$ to $\lambda=a$.
+At a planar maximum the active directions contain zero in their
+convex hull, since otherwise a small step improves every active
+constraint. Almost surely there are no antipodal pairs, so an
+active triple surrounds zero strictly and the maximum is unique.
+For such a triple $I=\{i,j,k\}$ put
+\[
+ A_I=|\det(u_j-u_i,u_k-u_i)|,\qquad
+ Z=2\sum_{\substack{I\subset J,\ |I|=3\\
+             0\in\operatorname{int}\operatorname{conv}\{u_i:i\in I\}}}
+             A_I^{-1}.
+\]
+While the triple determines the maximum, subtracting its first
+plane from the other two gives a centre affine in $\lambda$ with
+speed at most $2/A_I$ by Cramer's rule. Each triple is feasible
+on an interval, by linear inequalities. These finitely many
+intervals cover $[0,a]$, and the centres agree on overlaps.
+The resulting bound is uniform in $t$, so it applies to $t_a$.
+
+For three independent directions surrounding zero, the cyclic gaps
+are less than $\pi$ and $A_I$ is the sum of their sines. If
+$A_I<\varepsilon$ for small $\varepsilon$, two gaps must be within
+$O(\varepsilon)$ of $\pi$ and the third within $O(\varepsilon)$ of
+zero, since the gaps sum to $2\pi$. After fixing the first direction
+this has probability $O(\varepsilon^2)$. Hence the reciprocal with
+the enclosure indicator is integrable. Equation~\eqref{eq:insert-rate}
+gives $\mathbb E Z<\infty$. Finally
+$|B_a-B_0|\le a(Z+1/4)$, so apply \eqref{eq:gaprate}.
+\end{proof}
+
+\begin{proposition}\label{prop:infrate}
+As $a\to\infty$, with probability $1-O(a^{-1})$,
+\[
+ (v_a,w_a)=(v_\infty,w_\infty),\qquad
+ S_a=S_\infty+w_\infty^2/a .
+\]
+Moreover $\mathbb E|S_a-S_\infty|+|P(a)-P(\infty)|=O(a^{-1})$.
+\end{proposition}
+\begin{proof}
+Exclude the event $\mathcal D$ that some $i\in J$ satisfies
+$1/2-|x_i|\le5T/a$ or that some distinct $i,j,k\in J$ satisfy
+\[
+          |\det(g_i,g_j,g_k)|\le100T/a .
+\]
+For independent marks the probability of determinant at most
+$\varepsilon$ in absolute value is $O(\varepsilon)$. Indeed condition
+on the three planar directions and put
+$M=\max_{i<j}|\det(u_i,u_j)|$ for these three. In the determinant
+expansion a uniform last coordinate has coefficient of modulus $M$.
+The conditional probability is at most $\varepsilon/M$.
+Fixing one direction shows that $\Pr(M<s)=O(s^2)$ as $s\downarrow0$,
+so $\mathbb E(1/M)<\infty$. The first exclusion has probability
+at most $10T/a$ for a fresh mark at fixed $T$. Thus
+\eqref{eq:insert-rate}, also with the indicators multiplied by $T$,
+gives
+\[
+          \mathbb E[(1+T)\mathbf1_{\mathcal D}]=O(a^{-1}).
+\]
+
+Off $\mathcal D$ the entire set $|v|+|w|\le5T$ is in the centred
+domain and the first inequality in \eqref{eq:unwraprate} is an
+equality throughout it. Write $y=(v,w)$ and
+$y_*=(v_\infty,w_\infty)$. The active gradients at $y_*$ contain
+zero in their convex hull. Since every triple has nonzero
+determinant, four of them form a tetrahedron containing zero
+strictly. Each face plane has distance from zero greater than
+$100T/(8a)$, by the determinant formula for distance and
+$|g_i-g_j|\le2\sqrt2$. Hence the tetrahedron contains a Euclidean
+ball of radius $12T/a$ centred at zero. Comparing just these four
+planes gives
+\[
+ \widetilde F_\infty(y)\le\widetilde S_\infty-(12T/a)|y-y_*|.
+\]
+On the localised set the added term $w^2/a$ is $(10T/a)$-Lipschitz.
+It cannot change the optimiser. This proves the claimed identities.
+On this good event the boundary decreases by $w_\infty^2/a$.
+On $\mathcal D$ both shifted scores lie in $[0,T]$ and both
+boundaries in $[0,5T]$. The expectation bound now follows from
+$\mathbb E T^2<\infty$ and \eqref{eq:gaprate}.
+\end{proof}
+
+\section{The first change from the disk}\label{sec:slope}
+
+Only three contacts are needed for the derivative.
+Give three directions on the unit circle joint density proportional to
+\[
+ \left|\det\left[(1,u_i^\top)\right]_{i=1}^3\right|\,
+ {\bf1}_{\{0\in\operatorname{int}\operatorname{conv}(u_1,u_2,u_3)\}}
+\]
+relative to product uniform measure. In other words, reject triples
+not surrounding the origin and weight the rest by triangle area.
+Let $\lambda_i$ be the barycentric coordinates of zero in this triangle.
+Independently sample three uniform phases $x_i$ on the circle of
+circumference one. With $\ell(y)=d(y)(1-d(y))$ define
+\begin{equation}\label{eq:slope}
+ \kappa=\mathbb E\min_{1\le j\le3}
+                 \sum_{i=1}^3\lambda_i\ell(x_i-x_j).
+\end{equation}
+We will prove $P'(0+)=-\kappa$.
+
+\subsection*{The contact law on a fit}
+The unmarked calculation is the planar uniform case of
+Henze~\cite[Theorem~5.5 and its proof]{H}, with the restriction $s>|v|$.
+We keep the phases and the three directions to analyse the perturbation.
+At zero there are almost surely exactly three contacts. At least
+three are needed to surround zero, and four simultaneous equalities
+are excluded by absolute continuity of the depths. For a proposed
+triple the equations are $z_i=s-u_i\cdot v$. When its directions
+surround zero and $s>|v|$, all three depths are positive. The triple
+then gives the optimum precisely if no other point satisfies
+$z<s-u\cdot v$. This forbidden set has mean count $2s$ by angular
+averaging. Thus on a fit the joint measure of contacts and optimum
+is proportional to
+\[
+ {\bf1}_{\{s>|v|\}}e^{-2s}\,ds\,dv
+ \ \left|\det\left[(1,u_i^\top)\right]_{i=1}^3\right|
+ {\bf1}_{\{0\in\operatorname{int}\operatorname{conv}(u_1,u_2,u_3)\}}
+ \prod_{i=1}^3 d\sigma(u_i)\,dx_i ,
+\]
+where $\sigma$ is uniform probability measure and contacts are labelled
+in a uniformly random order. The determinant is the absolute Jacobian of $(s,v)\mapsto(z_1,z_2,z_3)$. To see the Poisson factor directly, restrict to $s\le R$
+and points of depth at most $2R$, condition on their number and sum
+over unordered triples. The binomial choice of three cancels the
+corresponding factorials in the Poisson series, leaving the void
+probability for the remaining points and a constant independent of
+the triple. Let $R$ increase. In particular on a fit the direction of $v$ is uniform and
+independent of the three randomly labelled pairs $(u_i,x_i)$.
+
+\subsection*{Differentiating the optimum}
+On a fixed realisation denote the three disk contacts by indices
+$1,2,3$ locally, without implying depth order. For all sufficiently
+small $a>0$, uniformly in $t$, these same three contacts solve the
+translation problem at fixed $t$. Indeed the other relevant constraints
+have positive slack and only finitely many need be considered by
+\eqref{eq:anchors}. The solution to the three equations changes by
+$O(a)$ uniformly in $t$ and its active directions still surround zero.
+Write
+\[
+ f_i(t)=d(x_i-t)^2-x_i^2,\qquad
+ H(t)=\sum_i\lambda_i f_i(t),\qquad
+ f_i(t)+u_i\cdot V(t)=H(t).
+\]
+The new score and translation at fixed $t$ are exactly
+$S_0+aH(t)$ and $v_0+aV(t)$. Between consecutive half-turns
+$t=x_j+1/2$ modulo one, $H$ is strictly convex. Its maximum is
+therefore at one of those three phases. It is almost surely unique,
+since a tie would violate Lemma~\ref{lem:unique} for every sufficiently
+small positive rational $a$. Write $t_*$ for this maximiser.
+
+Return to depth order and put $D_a=b_a^*-(S_a-z_1)$. Almost surely
+$D_0>0$. Indeed $S_0-z_1\le u_1\cdot v_0\le |v_0|$, and equality
+would require $v_0$ to lie on a prescribed ray. Conditional on the
+directions each possible contact triple gives $v_0$ an absolutely
+continuous law by the invertible three-equation system. A countable
+union suffices. It follows that
+\[
+ D'_0=\ell(t_*)-H(t_*)+
+                   \frac{v_0}{|v_0|}\cdot V(t_*) .
+\]
+Lemma~\ref{lem:zero} bounds $|D_a-D_0|/a$ by an integrable random
+variable, since the change in score is at most $a/4$ and the rotation
+penalty at most $a/4$. Differentiating \eqref{eq:shift-fit} by
+dominated convergence gives
+\[
+ P'(0+)=-2\mathbb E[e^{-2D_0}D'_0]
+        =-2P(0)\,\mathbb E[D'_0\mid\text{fit at zero}].
+\]
+The second equality uses independence of the first depth from the
+shifted process, which determines $D'_0$. Under the fitted law the
+last dot product has mean zero by the independent uniform direction
+of $v_0$.
+
+\subsection*{Evaluating the variation}
+A common rotation of all three phases rotates $t_*$ by the same
+amount. It changes $H$ by a translation of its argument and an additive
+constant. Thus $t_*$ is uniform and $\mathbb E\ell(t_*)=1/6$.
+Since $d(y-1/2)^2=1/4-\ell(y)$,
+\[
+ H(t_*)=\tfrac14-\sum_i\lambda_i x_i^2-
+                 \min_j\sum_i\lambda_i\ell(x_i-x_j).
+\]
+Taking expectations gives $\mathbb EH(t_*)=1/6-\kappa$ and proves
+the formula since $2P(0)=1$.
+
+
+\subsection*{Integrating out the phases}
+Set $s_i=1-2\lambda_i$. These numbers sum to one and are positive
+almost surely. Indeed $\lambda_i<1/2$ by the strict triangle
+inequality applied to $\sum_j\lambda_j u_j=0$ with distinct directions. Write $d_i$ for the length of the arc between the
+other two phases that omits phase $i$, and set $R_i=\prod_{j\ne i}d_j$.
+The gaps are uniform on the unit simplex, independently of the
+directions. Indeed, fix one phase at zero and sort the other two.
+Each of their two possible orders gives the same uniform law.
+For $i\ne j$ we have $\ell(x_i-x_j)=R_i+R_j$. Thus the cost at
+phase $j$ is $\sum_i\lambda_iR_i+s_jR_j$. The first term has
+conditional mean $1/12$.
+
+To integrate the minimum in the second term, write $d_i=Y_i/\sum_k Y_k$
+with independent rate-one exponentials. The sum is independent of
+the gaps and has second moment $12$. Index $i$ minimises $s_iR_i$
+exactly when $Y_i/s_i$ is largest. Conditioning on $Y_i=s_it$
+and integrating gives, with $p=s_1s_2s_3$,
+\begin{align*}
+ 12\,\mathbb E[\min_i s_iR_i\mid s]
+ &=\sum_i s_i^2\int_0^\infty e^{-s_it}
+       \prod_{j\ne i}\big[1-(1+s_jt)e^{-s_jt}\big]\,dt\\
+ &=1-\sum_{i<j}\left(s_i+s_j-\frac{s_is_j}{s_i+s_j}\right)
+       +\sum_i s_i^2(2-s_i)+2p\\
+ &=p\left(\sum_i\frac{1}{1-s_i}-1\right).
+\end{align*}
+Here $\int_0^r y e^{-y}\,dy=1-(1+r)e^{-r}$.
+
+\subsection*{Integrating out the directions}
+Write the three angular gaps opposite the respective directions
+as $\pi-2x,\pi-2y,\pi-2z$. Surrounding zero means $x,y,z>0$
+and $x+y+z=\pi/2$. Before the determinant weight the density
+is constant, by the same gap argument. The absolute determinant is
+$\sin(2x)+\sin(2y)+\sin(2z)=4C$, with
+$C=\cos x\cos y\cos z$. Consequently
+\[
+ \lambda_1=\frac{\sin(2x)}{4C},\qquad
+ s_1=\tan y\tan z,\qquad
+ p=(\tan x\tan y\tan z)^2
+\]
+and similarly by symmetry. With integrals over this triangle
+in $dx\,dy$, put
+\[
+ I=\int C=\frac{3\pi}{16},\qquad
+ J=\int Cp=\int\prod_{r\in\{x,y,z\}}(\sec r-\cos r),
+\]
+\[
+ K=\int\frac{Cp}{1-s_1}=\int\tan x\sin^2 y\sin^2 z.
+\]
+For $b=\pi/2-x$ the inner integrals are
+\begin{align*}
+ \int_0^b(\sec y-\cos y)(\sec z-\cos z)\,dy
+ &=-\frac{2\sin^2 x}{\cos x}\log\sin x
+     -\frac32 b\sin x+\frac12\cos x,\\
+ \int_0^b\sin^2 y\sin^2 z\,dy
+ &=b\left(\frac18+\frac14\sin^2 x\right)-\frac3{16}\sin(2x).
+\end{align*}
+For the first use $\sec y\sec z=(\tan y+\tan z)/\sin b$.
+On $(0,\pi/2)$ we have
+\[
+ \int b\tan x\,dx=\frac{\pi}{2}\log2,\qquad
+ \int b\sin x\cos x\,dx=\frac{\pi}{8},
+\]
+\[
+ \int\frac{\sin^4 x}{\cos^2 x}\log\sin x\,dx
+      =-\frac{5\pi}{8}+\frac{3\pi}{4}\log2.
+\]
+The last follows by writing the coefficient as
+$\sec^2 x-2+\cos^2 x$, integrating by parts and using
+$\int_0^{\pi/2}\log\sin x\,dx=-(\pi/2)\log2$.
+Substitution gives
+\[
+ J=\frac{\pi}{16}(25-36\log2),\qquad
+ K=\frac{\pi}{16}(3\log2-2).
+\]
+Putting these evaluations together yields
+\[
+ \kappa=\frac1{12}\left(1+\frac{3K-J}{I}\right)
+       =\frac{45\log2-28}{36}.
+\]
+
+
+\section{The first correction at infinity}\label{sec:farcorrection}
+
+In fact
+\begin{equation}\label{eq:farcorrection}
+     P(a)=P(\infty)(1+a^{-1})+o(a^{-1}).
+\end{equation}
+The term of order $a^{-1}$ has two sources besides the change in the
+fit boundary. Some local maxima with four smooth contacts cease to be
+global maxima. New maxima appear at a phase where a contact changes
+its nearest integer. We show that these two changes cancel to first order.
+
+\subsection*{Counting contacts}
+Work in coordinates $(v,w)$ with $w=at$ and period $a$. At a proposed
+optimum of score $s$, shift the cloud to that optimum, subtracting $s$
+from its depths as in Section~\ref{sec:fitlaw}. The contacts now have
+depth zero. In these coordinates write $b=-2x$, so a smooth contact
+has gradient $g=(u,b)$ where $b$ ranges from $-1$ to $1$. A contact
+at the change of nearest integer, called a cusp here, gives the two
+gradients $(u,1)$ and $(u,-1)$. Locally each height is the minimum
+of its tangent planes plus the common term $w^2/a$, in displacement
+coordinates. The origin is a strict local maximum exactly when zero
+is interior to the convex hull of the active gradients. Indeed strict
+enclosure dominates the quadratic near zero. Otherwise a separating
+direction gives a local increase if its last component is nonzero.
+A purely planar separating direction is excluded by strict planar
+enclosure, necessary at any maximum since no two directions are antipodal.
+
+Almost surely an optimum thus has either four smooth contacts or
+three contacts, one a cusp. Distinct phases exclude simultaneous cusps.
+Work on a half-open period, cutting it only at the phases where one of the selected contacts changes nearest integer. Within each resulting interval, four contact
+equations have affine differences in the three displacement coordinates.
+The nonsingular system has at most one solution there, and a singular
+system is almost surely inconsistent by absolute continuity of the
+depths. Keep all solutions across intervals for the global test. At a prescribed active cusp three equations determine the translation
+and score. In either case one more equality has probability zero.
+These assertions apply to all finite subsets.
+
+Use fresh independent marks and an independent residual Poisson
+cloud of positive depths, of the original intensity. For four smooth
+contacts at zero let
+\[
+ \Delta=|\det(g_2-g_1,g_3-g_1,g_4-g_1)|,\qquad
+ J_a=\mathbb E[\Delta\,\mathbf1_{\{\text{strict enclosure and no improvement}\}}].
+\]
+Here strict enclosure refers to their gradients, and no improvement
+means that, with the residual cloud included, there is no displacement
+of positive score. Write $J_\infty$ for the same expectation without
+the no-improvement condition, which is automatic in the linear problem.
+For three contacts let
+\[
+ A=|\det(u_2-u_1,u_3-u_1)|,\quad
+ U=\{0\in\operatorname{int}\operatorname{conv}(u_1,u_2,u_3)\}.
+\]
+Give the first contact the cusp phase and the other two independent
+uniform phases. Define $C_a$ using $A$ and the same two conditions
+as for $J_a$, now for these three contacts. Write $C_*$ for the
+expectation with strict enclosure alone. With
+\[
+ I_a=\int_{-a/2}^{a/2}\exp\{-2(|w|-w^2/a)\}\,dw
+\]
+the counting formulas are
+\begin{equation}\label{eq:farcount}
+ P(a)=\frac{\pi}{6} I_a\left(J_a+\frac{6}{a}C_a\right),
+ \qquad P(\infty)=\frac{\pi}{6}J_\infty .
+\end{equation}
+
+Here is the counting argument. Work before subtracting the first
+arrival time. For each original mark $(u,x)$ and a strict fitting
+proposal $(v,w,s)$ let $\theta$ be the centred representative of
+$x-w/a$. The constraint on the depth is
+\[
+ z\ge h(u,x)=s-u\cdot v-a(\theta^2-x^2)>0 .
+\]
+Averaging $h$ over the marks gives $s$. The void probability below
+this graph is $e^{-2s}$. Independently, the process above the graph
+maps by $(u,x,z)\mapsto(u,\theta,z-h(u,x))$ to a fresh process on
+all positive depths. Hence we may use the stated residual process
+to test for any better copy, whether that competitor fits or not.
+For four contacts change the four depths to $(s,v,w)$ at fixed
+original marks. The row of the derivative of $h$ is
+$(1,-u^\top,2\theta)$, so the Jacobian is $\Delta$. The counting factor
+is $2^4/4!$. Work separately on each interval of smoothness,
+then translate the phases by $-w/a$. For a cusp at contact one,
+change its original phase to $w$ with Jacobian $1/a$ and the
+three depths to $(s,v)$ with Jacobian $A$. The counting factor
+is $2^3/2!$ since the cusp is distinguished. These counts follow
+by the same Poisson insertion identity used in
+\eqref{eq:insert-rate}, before enlarging any cutoff.
+The no-improvement test counts only the unique global maximum.
+Integrating $e^{-2s}$ over $s>|v|+|w|-w^2/a$ gives $\pi I_a/4$
+after integration in $v,w$. At infinity the same calculation uses
+four smooth contacts and $\int_{\mathbb R}e^{-2|w|}\,dw=1$.
+This proves \eqref{eq:farcount}.
+
+Couple all $a$ with the same residual process. Use that process
+alone for the time $T$ in \eqref{eq:unwraprate}, so every improving
+displacement $y=(v,w)$ satisfies $|v|+|w|\le5T$. If the gradients at
+a cusp contain a ball of radius $\rho>0$ about zero in their convex
+hull, both lifts at the cusp are available as upper bounds. The
+contact score is therefore at most $-\rho|y|+w^2/a$. For $a>5T/\rho$
+it is negative throughout this bounded region except at zero. Thus
+in the combined cloud the origin eventually wins globally. Since
+$A\le4$, dominated convergence gives $C_a\to C_*$.
+
+On $U$ let $\lambda_i$ be the barycentric coordinates of zero.
+Write $f$ for the conditional density at zero of
+$\sum_{i=1}^3\lambda_i b_i$ with three independent uniform
+$b_i$ on $[-1,1]$. The cusp strictly encloses precisely when
+$|\lambda_2b_2+\lambda_3b_3|<\lambda_1$ on $U$. Its conditional
+probability is $2\lambda_1 f$ by conditioning on $b_2,b_3$.
+The largest weight is at least $1/3$, so convolution with its
+uniform density gives $f\le3/2$. By symmetry
+\begin{equation}\label{eq:far-cusp}
+             C_*=\tfrac23\mathbb E[A\mathbf1_U f].
+\end{equation}
+
+\subsection*{Loss through a nearly flat face}
+We prove
+\begin{equation}\label{eq:far-loss}
+       \lim_{a\to\infty} a(J_\infty-J_a)
+                =4\mathbb E[A\mathbf1_U f].
+\end{equation}
+Whenever strict enclosure holds and some displacement improves,
+one of the four faces satisfies
+$|\det(g_i,g_j,g_k)|\le100T/a$. Indeed the radius argument of
+Proposition~\ref{prop:infrate} applies directly to the four planes.
+Their unwrapped values are upper bounds, so no exclusion concerning
+phases is needed. Assign the loss to the face with least absolute
+determinant. Ties have measure zero. Consider the contribution of
+face $123$, the other three being identical by symmetry.
+
+Condition on its three planar directions. Let $D=\det(g_1,g_2,g_3)$
+and eliminate the last coordinate $b_j$ whose coefficient in $D$
+has largest absolute value $M$. Use $D=\xi/a$ as integration variable.
+After multiplication by $a$ the measure in this coordinate is
+$d\xi/(2M)$ on the allowed interval. We can apply dominated convergence
+over the remaining variables and $\xi$, since $\Delta$ is bounded,
+$|\xi|\le100T$ on the assigned event, $T$ is independent of the
+contacts, and $\mathbb E(1/M)<\infty$ as in Proposition~\ref{prop:infrate}.
+
+Except on null sets, the limiting point $D=0$ either lies outside
+the coordinate interval or in its interior. In the latter case the
+other three face determinants are nonzero there. Indeed any two of
+the first three planar directions are linearly independent almost
+surely and $g_4$ has probability zero of lying in their common
+limiting plane. For strict enclosure to persist we need $U$:
+at $D=0$ the only possible convex combination giving zero is on
+face $123$. On $U$ put $\beta=\sum_{i=1}^3\lambda_i b_i$, so
+$|D|=A|\beta|$ and $M=A\lambda_j$. Let $b_i^*$ be the limiting values,
+and define $p\in\mathbb R^2$ and $n=(p,1)$ by
+\[
+            u_i\cdot p+b_i^*=0,\qquad i=1,2,3 .
+\]
+Write $\epsilon=\operatorname{sgn}(g_4\cdot n)$. For fixed
+$\xi\ne0$ and large $a$ strict enclosure holds precisely on the
+side $\epsilon \beta<0$. This follows from the sign of the fourth
+barycentric coordinate, the other three remaining positive by
+continuity. More explicitly, with $u_i\cdot p_a+b_i=\beta$ for
+$i\le3$, the fourth barycentric coordinate is
+$-\beta/(g_4\cdot(p_a,1)-\beta)$. Set $k=|\xi|/A$ on this side, so $\beta=-\epsilon k/a$.
+
+The limiting ray of possible improvement is $y=\epsilon r n$ for
+$r>0$. The first residual constraint it meets in the linear problem
+occurs at
+\[
+ \tau=\inf_{(z,g):\,\epsilon g\cdot n<0}
+                   \frac{z}{-\epsilon g\cdot n}.
+\]
+Given the contacts this is exponential of rate
+$2\mathbb E_g(-\epsilon g\cdot n)_+=\mathbb E_g|g\cdot n|$ by
+symmetry of a fresh mark. In particular, with $m(n)=\mathbb E_g|g\cdot n|$,
+\[
+ \Pr(\tau>r\mid n,g_4)=e^{-m(n)r},\qquad
+ \mathbb E[\tau\mid n,g_4]=1/m(n).
+\]
+The rate is positive since the last component of $n$ is one.
+We claim that the improvement indicator
+converges almost surely to $\mathbf1_{\{\tau>k\}}$.
+
+If $\tau>k$, choose $k<r<\tau$. Let $p_a$ solve
+$u_i\cdot p_a+b_i=\beta$ for $i=1,2,3$, so $p_a\to p$.
+At $y=\epsilon r(p_a,1)$ the first three heights equal
+$r(r-k)/a>0$. The fourth and the residual constraints are
+strictly positive for large $a$. Indeed only finitely many residual
+points matter on a bounded set by the Lipschitz bound on $d^2$.
+All these phases and the four smooth contact phases stay off the
+cut for large $a$ almost surely.
+
+Conversely any sequence of improving displacements $y=(v,w)$
+is bounded by $5T$. Every limit of $y/|y|$ has nonnegative
+dot products with the four limiting gradients since
+$w^2/(a|y|)\le5T/a$ in the unwrapped upper bounds. The first three have a strictly positive
+dependence and span a plane, and the fourth fixes the sign.
+Hence the limiting direction is $\epsilon n/|n|$. For large $a$,
+$\epsilon w>0$. Taking the $\lambda_i$-average of the first three
+unwrapped heights forces $\beta w+w^2/a>0$, so $|w|>k$.
+A convergent subsequence gives a point on the limiting ray with
+$r\ge k$ satisfying every residual linear constraint. Thus
+$\tau\ge k$, and equality has probability zero. This proves the claim.
+
+At $D=0$, $\Delta=A|g_4\cdot n|$. Integrating the limiting indicator over the allowed
+sign of $\xi$ gives length $A\tau$. Averaging over the residual
+cloud and $g_4$ cancels the two factors since
+$\mathbb E[|g_4\cdot n|\tau\mid n]=1$. Thus after integrating out
+$\xi$, $g_4$ and the residual cloud we obtain $A^2/(2M)$ on $U$
+when $|b_j^*|<1$, and zero otherwise. The remaining two marks
+give $|b_j^*|<1$ with probability $2\lambda_j f$ conditional on
+the planar directions. Since $M=A\lambda_j$, the contribution of
+this face is $\mathbb E[A\mathbf1_U f]$, proving \eqref{eq:far-loss}.
+
+Equations \eqref{eq:far-cusp} and \eqref{eq:far-loss} cancel the
+first-order contact terms in \eqref{eq:farcount}. Finally
+$a(I_a-1)\to\int_{\mathbb R}2w^2 e^{-2|w|}\,dw=1$,
+using $2w^2e^{-|w|}$ as a majorant for the difference quotient
+on $|w|\le a/2$ and an exponentially small tail.
+This proves \eqref{eq:farcorrection}.
+
+\newpage
+\section{An independent check of the endpoint constants}\label{sec:direct}
+
+We can recover both constants from the limiting process alone.
+This removes any dependence on the fixed-polygon limit theorem.
+At either endpoint let $D=2,3$ be the dimension of the optimisation
+variable $y$, with slopes $g=u$ or $g=(u,-2x)$, respectively.
+Let $K$ be the unit ball for the cost $b$, which is $|v|$ or
+$|v|+|w|$. Almost surely exactly $D+1$ planes meet at the maximum
+by general position. A proposed tuple gives a fitted optimum if
+its slopes surround zero, $s>b(y)$, and no other arrival has
+$z<s-g\cdot y$. The last event has probability $e^{-2s}$.
+
+As in Section~\ref{sec:slope}, changing the contact depths to
+$(s,y)$ gives the absolute determinant with rows $(1,g_i^\top)$.
+On enclosure it equals the sum of absolute maximal minors of the
+slope matrix by the cofactor relation. Of the $2^{D+1}$ independent
+sign choices for the rows $g_i^\top$, exactly two give enclosure:
+the unique linear dependence must have all coefficients of one sign.
+The slope law is symmetric and the absolute minors are unchanged.
+Integrating in $y,s$ now gives
+\[
+ \frac{2^{D+1}}{(D+1)!}
+    \int_0^\infty |K|s^De^{-2s}\,ds=\frac{|K|}{D+1},
+ \qquad P=\frac{|K|}{2^D}\mathbb E|\det(g_1,\ldots,g_D)|.
+\]
+At zero this gives $(\pi/4)(2/\pi)=1/2$.
+
+At infinity $|K|=2\pi/3$. Up to rotation and independent signs the
+three directions have angles $0,\theta,\phi$ with $\theta,\phi$
+independent uniforms on $[0,\pi]$. Put
+$A=|\sin(\theta-\phi)|$, $B=\sin\phi$, $C=\sin\theta$.
+The determinant conditional on the directions is distributed as
+$AU+BV+CW$ with independent uniforms on $[-1,1]$.
+These coefficients are the sides of a triangle of circumradius
+$1/2$, by the sine rule applied to the three angular gaps modulo
+$\pi$. With $S=A+B+C$, integrating the absolute value successively
+in the three uniforms gives
+\[
+ \frac{S^4-\sum_{\rm cyc}(S-2A)^4}{96ABC}
+ =\frac{S}{4}+\frac{ABC+\sum_{\rm cyc}(A-B)^2/C}{12}.
+\]
+Indeed an iterated third primitive of $|x|$ is $x|x|^3/24$.
+The equality follows on expanding and using Heron's identity
+$2\sum_{\rm cyc}A^2B^2-\sum_{\rm cyc}A^4=4A^2B^2C^2$.
+
+Splitting the $\phi$ integral at $\theta$ gives
+$\pi\mathbb E[AB\mid\theta]=\sin\theta+(\pi/2-\theta)\cos\theta$.
+Thus $\mathbb E ABC=3/(4\pi)$ and
+\[
+ \pi\mathbb E\frac{(A-B)^2}{C}
+ =\int_0^\pi\!\big[\csc\theta-(1-2\theta/\pi)\cot\theta\big]\,d\theta
+ -2=4\log2-2 .
+\]
+For the integral, combine the endpoint terms of $\log\tan(\theta/2)$
+and $-(1-2\theta/\pi)\log\sin\theta$ before taking limits.
+By symmetry $\mathbb E|\det(g_1,g_2,g_3)|=(17/16+\log2)/\pi$.
+Multiplying by $\pi/12$ yields $L$.
+
+\newpage
+\section{Numerical illustration}
+
+Solve for the first $N$ arrivals. Stop once the slopes surround
+zero and $z_N>S_a^{(N)}+|v|+a|t|$ at the truncated maximiser, using
+$|w|$ instead of $a|t|$ at infinity. Every later constraint is slack
+there by the Lipschitz bound for $d^2$. Localisation ensures termination almost surely. We average the conditional probabilities in
+\eqref{eq:shift-fit}, integrating out the first waiting time.
+
+\begin{center}
+\begin{tikzpicture}[x=3.35cm,y=9.15cm,font=\small]
+\foreach \y in {.2,.3,.4,.5}{
+ \draw[black!16,line width=.35pt] (0,\y)--(3,\y);
+ \node[left] at (0,\y) {$0\y$};
+}
+\draw[black!65,densely dashed] (0,.1463039)--(3,.1463039);
+\node[left] at (0,.1463039) {$L$};
+\foreach \x/\z/\y in {0/0.1/.491286,.477121/0.3/.474373,1/1/.421099,1.477121/3/.311167,2/10/.176847,2.477121/30/.148696,3/100/.147775}{
+  \filldraw[fill=black,draw=white,line width=.4pt] (\x,\y) circle[radius=1.85pt];
+  \node[below] at (\x,.134) {$\z$};
+}
+\node[right] at (3.19,.124) {$a$};
+\node[above left] at (0,.505) {$P(a)$};
+\end{tikzpicture}
+
+\small Estimated fit probabilities. The horizontal scale is logarithmic.
+\end{center}
+
+The dots use two million simulated clouds shared across
+all nine parameters including the endpoints. The estimates at zero
+and infinity were $0.50004$ and $0.14647$. For nine means of independent
+$[0,1]$ observations, a simultaneous $95\%$ sampling radius from
+Hoeffding's inequality is $\sqrt{\log(360)/(4\cdot10^6)}<0.001214$.
+At most four flagged trials per parameter affect a mean by at most
+$0.000002$. The calculation presumes ideal random draws and accurate
+unflagged decisions. The code uses floating-point arithmetic. Whether
+$P$ decreases throughout the transition remains open.
+
+\par\medskip\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+$a$ & 0 & 0.1 & 1 & 10 & 100 & $\infty$\\
+\midrule
+Estimate & .50004 & .49129 & .42110 & .17685 & .14777 & .14647\\
+Standard error & .00025 & .00024 & .00022 & .00018 & .00016 & .00016\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\noindent\small
+The \href{https://github.com/macklpgr/polygon-disk-transition/tree/v1/checks}{simulation and checks}
+include the complete table, an independent vertex search for small
+instances and a quadrature of \eqref{eq:slope}.
+\par\normalsize
+\begingroup\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{2pt}
+\bibitem{Dan} Dan, \href{https://mathoverflow.net/q/458571}{Question about
+$n$ random points in a regular polygon, and a limiting probability},
+MathOverflow 458571 (2023).
+\bibitem{disk} abacaba, \href{https://math.stackexchange.com/a/4802849}{Answer on the smallest enclosing circle for random points in a disk},
+Mathematics Stack Exchange 4802849 (2023).
+\bibitem{J} V.~Jandhyala, \emph{Does the smallest enclosing copy fit?
+Random points in a convex polygon}, author version 4 (2026).
+\href{https://hexagonmath.org/2612.02586v1}{Hexagon 2612.02586v1}.
+\bibitem{G} M.~Grenfell, \emph{Smallest enclosing copies of triangles and
+regular polygons}, preprint (2026).
+\href{https://github.com/macklpgr/enclosing-polygons/releases/tag/v1}{Version 1 and verification files}.
+\bibitem{KMM} Z.~Kabluchko, A.~Marynych and I.~Molchanov,
+\emph{Generalised convexity with respect to families of affine maps},
+\href{https://arxiv.org/abs/2202.07887v3}{arXiv:2202.07887v3} (2024).
+\bibitem{H} N.~Henze, \emph{Joint extreme-value asymptotics for
+the radius and centre of smallest enclosing balls},
+\href{https://arxiv.org/abs/2611.23402v1}{arXiv:2611.23402v1} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
