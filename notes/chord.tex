@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{gray}{.16}
+\definecolor{slate}{gray}{.32}
+\hypersetup{pdftitle={One chord and the polygon limit},pdfauthor={Mack Grenfell (contributor)},
+ pdfsubject={AI-generated research supplement, 17 December 2026},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape One chord and the polygon limit}
+\fancyhead[R]{\color{slate}\small\thepage}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+\begingroup\centering
+{\fontsize{23}{27}\selectfont\bfseries\color{charcoal}One chord and the polygon limit\par}
+\vspace{6pt}
+{\large Mack Grenfell\par}
+{\small Supplementary note\enspace$\cdot$\enspace17 December 2026\par}
+\endgroup
+\vspace{7pt}
+We use the marked-process limit, uniqueness and conditional fit law in \S\S2--4 and 6 of \href{https://hexagonmath.org/pdf/2612.03154v1}{Grenfell, \emph{When does a regular polygon behave like a disk?}}, denoted by [G]. The fixed-polygon limit used below is \href{https://hexagonmath.org/pdf/2612.02586v1\#page=2}{Jandhyala, Theorem 1}, denoted by [J]. We use translations, rotations and positive dilations. A sample succeeds when at least one smallest enclosing copy fits inside its original polygon.
+
+The proof uses the accompanying \href{https://github.com/macklpgr/polygon-disk-transition/blob/main/notes/uniform.pdf}{uniform bound}, denoted by [U]. The last two results use only fixed-polygon formulas. In particular, for fine inscribed $N$-gons the smallest possible limit has order $N^{-1/2}$.
+
+\section*{A uniform estimate}
+
+Let \(R_q\) be a regular $q$-gon of inradius one, \(h=2\pi/q\), and let \(e\) be one of its outward unit normals. Cut it by a chord perpendicular to \(e\) with endpoints at polar angles \(\pm\gamma h/2\) about \(e\), where \(1\le\gamma=o(\sqrt q)\). Retain the piece \(K\) containing the origin. When \(\gamma=1\) there is no change. Odd integer \(\gamma\) means deleting \(\gamma-1\) consecutive vertices. For even integer \(\gamma\), deleting \(\gamma-1\) consecutive vertices also satisfies the result, taking \(e\) through the middle deleted vertex. In all cases the side count is \(q+O(\gamma)\).
+
+Put \(A=nh^2/2\), and let \(P\) be the regular transition function of [G]. Write \(Q(x)=\Pr\{Z\ge x\}\) for \(Z\) gamma of shape \(3/2\) and rate one. For $n\ge2$ independent uniform observations, the fit probability satisfies the following estimate uniformly in $n$ and the indicated cuts as $q\to\infty$, with an absolute implied constant.
+\[
+ P_n(K)=P(A)\,
+ \frac{\displaystyle\int_0^{1/2}e^{-2A(t-t^2)} Q((\gamma-1)At)\,dt}
+      {\displaystyle\int_0^{1/2}e^{-2A(t-t^2)}\,dt}+O(\gamma^2 h+1/n).
+ \tag{1}
+\]
+At every fixed positive finite \(A\), the factor decreases strictly from one to zero as \(\gamma\) increases. For $n,q\to\infty$ with \(A\to\infty\) the answer is
+\[
+ P_n(K)=L\left[1-\left(\frac{\gamma-1}{\gamma+1}\right)^{3/2}\right]+o(1),
+ \qquad L=\frac{17}{192}+\frac{\log 2}{12}.
+ \tag{2}
+\]
+The same expression gives \(p(K)=\lim_{n\to\infty}P_n(K)\) up to \(o(1)\) as \(q\to\infty\). In particular, the limit after removing one vertex is \(L(1-3^{-3/2})\), and \(\inf_{K\text{ a convex polygon}}p(K)=0\), even along polygons inscribed in circles converging to the disk after normalisation.
+
+For $n,q\to\infty$ with \(A\to0\), if \((\gamma-1)A\to b\in[0,\infty]\), then the limit is \(\int_0^{1/2}Q(bt)\,dt\), interpreted as zero at infinity. Thus every value in \([0,1/2]\) occurs even with \(n=o(q^2)\). Take \(n\) nearest \(q^{7/4}/(2\pi^2)\), and choose \(\gamma\) an odd integer within one of \(1+b/A\) for finite \(b\), or within one of \(q^{3/8}\) at infinity. The intermediate value theorem applies by dominated convergence. These examples do not impose \(n\) times the Hausdorff error tending to zero. They are consistent with the uniform comparison of \href{https://hexagonmath.org/pdf/2612.03104v1\#page=8}{Grenfell, Theorem 7}.
+
+\section*{Which rotation is best for the cut?}
+
+Write \(K=R_q\cap\{x:e\cdot x\le c\}\) and \(\phi=\gamma h/2\). Its new endpoints are \(c(e\pm\tan\phi\,e^\perp)\). In particular \(c=1+O(\gamma^2h^2)\). Let \(H(w)\) denote the support of the rotated body \(\mathcal R_{hw}K\), with $\mathcal R$ denoting rotation, toward \(e\). For any \(|t|\le1/2\),
+\[
+ \min_{j\in\mathbb Z}H(j+t)=H(t)=c\big[\cos(ht)+\tan\phi\sin(h|t|)\big].
+ \tag{3}
+\]
+For \(e\) a face normal choose an integer \(k\ge1\) with \(2k-1\le\gamma\le2k+1\). The upper endpoint lies on face \(k\), whose normal has angle \(kh\). By symmetry and the normal cone at the endpoint, for \(|w|\le k\) the support is \(c\cos(\phi-h|w|)/\cos\phi\). For angles at distance at least \(kh\) from zero, one of the original support points survives, giving the support of the full regular polygon. In comparing branches take the representative \(|w|\le q/2\). Whenever \(w=j+t\) there and \(|w|\le k\), we have \(|w|\ge |t|\) and \(|w|+|t|\le\gamma\). Indeed for \(k\ge2\), \(k+1/2\le2k-1\), while for \(k=1\) the only options are \(|t|\) and \(1-|t|\). Consequently \(|\phi-h|w||\le\phi-h|t|\), which proves the comparison. For all other branches, periodicity of the full polygon and \(K\subset R_q\) suffice. In the even deletion case choose \(k=(\gamma-1)/2\) instead. The first surviving vertex has angle \(\phi\), and its incident normal toward the deleted arc is at \(kh\). The same support argument applies since \(k\ge1/2\) and \(k+1/2\le\gamma\). This checks the half-period branches too.
+
+
+\section*{Comparing the two optimisation problems}
+
+It suffices to work with small $\gamma^2 h$ and large $n$, since the error is additive and the probabilities are bounded by one. Use the coupling and notation \(v,w,t=w/A,R,B,L_0\) in \S\S3--4 of [U], at starting depth zero, writing $L_0$ for the index multiplier in [U]. Here $v/n$ is the translation and $ht$ the angle. The score $s=n(1-r)$ records the decrease in scale from one to $r$. The random index \(R\) has exponential tails even conditional on any one specified \(u_i\). Order the regular sample by relative radial depth. Obtain a cut sample by keeping the same ordered radial fractions and independently accepting each regular angular proposal \(\theta\) with probability \((\rho_K(\theta)/\rho_{R_q}(\theta))^2\), retrying each rejected proposal independently. Here \(\rho\) is the radial function. This works by polar area. A changed angle requires the original \(u_i\) to be within \(O(\gamma h)\) of \(e\), since the regular proposal is within \(O(h)\) of \(u_i\) and the cut affects only angles within \(\gamma h/2\).
+
+Put \(\beta=1+\gamma\min(A,1)\). Exclude \(R>c_0 n\) with \(c_0\) sufficiently small, and exclude
+\[
+ \exists\, i\le\min(n,C_0\beta R):
+ \quad\operatorname{dist}_{\rm ang}(u_i,e)\le C_0(\gamma h+R/n).
+ \tag{E}
+\]
+Choose the absolute constant \(C_0\) large enough for all uses below. Conditioning on each \(u_i\) and summing over \(R=r\) as in [U, \S4] costs at most
+\[
+ O(e^{-c'n})+C\sum_{r\ge1}\beta r e^{-c'r}(\gamma h+r/n)
+ =O(\gamma^2 h+1/n).
+\]
+Here \(\beta/n\le1/n+\gamma h^2/2\). Exclude also nonuniqueness for the regular sample, at cost \(O(h+1/n)\) by that section.
+
+First enclose each sample in copies of the regular template. The full regular optimiser is the same for the two samples on the remaining event. Indeed their first \(L_0R\) observations coincide by (E), including the anchors. Later cut observations have relative radial depth in the regular polygon at least \(z_{ni}\). Therefore the same triangle and cosine estimates that localise the optimum to \(|v|+|w|\le BR\) and discard all later observations apply to both. In particular \(0\le s\le2R\) for the common optimum score \(s\).
+
+In the aligned branch \(ht\), replacing the template by \(K\) still encloses the cut sample. To see this, suppose \(X_i=(1-z_{ni}/n)Y_i\), \(Y_i\in\partial K\), violates the chord. Write \(c\) for its support in \(K\) and \(H(t)\) for the rotated support toward \(e\) in (3). By symmetry \(Y_i\cdot \mathcal R_{ht}e\le H(t)\). Violation gives
+\[
+ (1-z_{ni}/n)H(t)\ge X_i\cdot \mathcal R_{ht}e> c-O(R/n).
+\]
+Since \(n(H(t)-c)\le C\gamma |w|\le C\gamma R\min(A,1)\) by (3) and \(H(t)\ge1/2\), this implies \(z_{ni}\le C\beta R\). For \(i\ge R\) the spacing coupling yields
+\[
+ z_{ni}\ge n(1-e^{-T_i/(2n)})\ge n(1-e^{-i/(4n)})\ge i/8.
+\]
+Hence \(i\le C\beta R\). By exclusion of (E), this angle is unchanged. Moreover \(|X_i|\ge1/2\) by violation and the choice of \(c_0\). As the point is already enclosed by the regular copy, \(\mathcal R_{-ht}(X_i-v/n)/(1-s/n)\) must lie in \(R_q\setminus K\). Its angle is therefore within \(\gamma h/2\) of \(e\). Undoing the rotation and translation puts \(u_i\) within \(C(\gamma h+R/n)\) of \(e\), contradicting (E).
+
+Thus optimum scales agree since \(K\subset R_q\), and every cut optimum extends to the same full regular optimiser. This deals with all branches, without assuming uniqueness in the cut problem.
+
+\section*{Integrating the two fit tests}
+
+Write \(H_R(t)=\cos(h(1/2-|t|))/\cos(h/2)\), \(m(v)=\max_j v\cdot e_j\) and \(s=n(1-r)\) where \(r\) is the optimal scale. Define
+\[
+ b_n^\pm(v,w)=\max\left\{
+ \frac{m^\pm(v)+n(H_R(t)-1)}{H_R(t)},
+ \frac{v\cdot e+n(H(t)-c)}{H(t)}\right\},
+ \]
+where $m^+=m$ and $m^-=m-C_1(\gamma h)^2|v|$.
+The condition \(s\ge b_n^+\) suffices in the aligned branch. Conversely \(s\ge b_n^-\) is necessary in every branch. The chord is easiest in the aligned branch by (3) above. For the regular inequalities all but an arc of normals of length \(O(\gamma h)\) retain the full support, so some unaffected normal lies within \(O(\gamma h)\) of the direction of \(v\). This gives the lower support bound \(m^-\) for absolute \(C_1\) sufficiently large.
+
+Use \S\S1--3 of [U], with \(dp=d^2v\,dw\) on one period, \(b=\min(1,A)\), and its constants \(C_n,C_A\). Up to the excluded probability, the desired probability is bounded below and above by
+\[
+ C_n\int(1-b_n^\pm/n)_+^{2n-2}\,dp
+\]
+respectively. For the lower bound the test itself forces the regular sample to be in the original regular polygon. For the upper bound we may enlarge the sample space to the ambient sample measure of [U, \S1]. Both tests use its equivariantly chosen regular optimiser.
+
+Set
+\[
+ D(v,w)=\max\{|v|+|w|-w^2/A,\ v\cdot e+\gamma|w|-w^2/A\},
+ \qquad l=|v|+|w|.
+\]
+The regular terms in \(b_n^\pm\) are at least \(c_2 l\) for absolute \(c_2>0\), and approximate the first term in \(D\) with error \(O((\gamma h)^2 l)\). The second term in \(b_n^\pm\) differs from its counterpart by \(O((\gamma h)^2(|v|+\gamma|w|))\). Indeed \(H(t)=c[\cos(ht)+\tan(\gamma h/2)\sin(h|t|)]\), \(c=1+O((\gamma h)^2)\), and the sine product and cosine difference have relative errors \(O((\gamma h)^2)\) in their leading terms. Thus \(|b_n^\pm-D|\le C\gamma^2 h\,l\), since \(\gamma h\le1\). For \(s\ge0\),
+\[
+ |(1-s/n)_+^{2n-2}-e^{-2s}|\le (C/n)(s+s^2)e^{-s}.
+\]
+For \(s\le n/2\) expand the logarithm with quadratic remainder and apply the mean value inequality, noting that both exponents are at most \(-s\). For \(s>n/2\) bound both terms by \(e^{-s}\). Polynomial factors can be absorbed in \(C e^{-s/2}\). Consequently both displayed mass bounds equal
+\[
+ C_A\int e^{-2D(v,w)}\,dp+O(\gamma^2h+1/n),
+\]
+since \(\int e^{-c_3 l}\,dp=O(b)\) for every fixed \(c_3>0\), \(C_n+C_A=O(1/b)\), and \(b|C_n-C_A|=O(h+1/n)\).
+
+Finally, by the regular conditional fit law in [G, \S6], that integral times \(C_A\) equals \(P(A)\) times the conditional probability of \(Y+|V|-V\cdot e\ge(\gamma-1)|w|\). Here $V$ is the limiting translation, $Y$ the slack, and $w$ the rescaled rotation. By [G, \S6], conditional on regular success, \(Y\sim\mathrm{Exp}(2)\) is independent of \(V\), which has density \((2/\pi)e^{-2|v|}\), and both are independent of the phase. For \(s\ge0\), the transform of \(|V|-V\cdot e\) is
+\[
+ \frac1{2\pi}\int_0^{2\pi}\frac{4\,d\theta}{(2+s-s\cos\theta)^2}
+ =\frac{1+s/2}{(1+s)^{3/2}}.
+\]
+This follows by differentiating the elementary integral of \((a-b\cos\theta)^{-1}\) in \(a>|b|\), or by the tangent half-angle substitution. Multiplying by \(2/(2+s)\) for \(Y\) gives \((1+s)^{-3/2}\), the asserted gamma law.
+
+For the regular process at $A>0$ the centred phase $t=w/A$ has density proportional to $e^{-2A(|t|-t^2)}$ on $[-1/2,1/2]$ conditional on success. Thus the last expression gives exactly the main term in (1).
+
+\section*{Consequences of the estimate}
+
+At zero the phase becomes uniform and $P(A)\to1/2$, which gives the stated integral by bounded convergence. At infinity use $w=At$ and $e^{-2w+2w^2/A}\le e^{-w}$ on $[0,A/2]$. The absolute rescaled rotation tends to an exponential of rate two. For a fixed $\gamma>1$ the factor in (1) therefore tends to
+\[
+ \Pr\{Z\ge(\gamma-1)|w|\}
+ =1-\mathbb E e^{-2Z/(\gamma-1)}
+ =1-\left(\frac{\gamma-1}{\gamma+1}\right)^{3/2}.
+\]
+The same additive asymptotic holds for varying $\gamma$, by passing to subsequences on which it converges in $[1,\infty]$ and using dominated convergence. This proves (2). Finally [J] gives, for each $q$, an $n_q\ge q^3$ with $|P_{n_q}(K)-p(K)|<1/q$. Applying (2) along this diagonal proves the fixed-polygon claim.
+
+\section*{How small can the limit be near a circle?}
+
+We now take the sample limit first. These fixed-polygon results use \href{https://hexagonmath.org/pdf/2612.02586v1\#page=9}{Jandhyala, Theorem 10} with the notation of \href{https://hexagonmath.org/pdf/2612.03104v1\#page=10}{Grenfell, \S7}. The regular limit \(L\) is \href{https://hexagonmath.org/pdf/2612.03104v1\#page=1}{Grenfell, Theorem 2}. Here $P$ now denotes the polytope of infinitesimal fits in that formula. For area $A_K$, it reads
+\[
+ p(K)=VJ/A_K^4+\sum_{i,\bar i}\sigma_iw_i(W_i/A_K^3+S_i V/A_K^4),
+\]
+with $V=3\operatorname{vol}(P)/8$. The sum is over ordered opposite parallel edges. The quantity $J$ integrates the absolute contact determinant with rows $(h_i,u_i,-s_i)$ times the strict cone indicator, as in the cited formula. No joint-growth law is required.
+
+\subsection*{The sharp order for fine inscribed polygons}
+
+For a polygon \(K\) inscribed in the unit circle write \(d=\max_i\ell_i\) for its longest side. Suppose the maximum intervening central angle is below an absolute constant \(\delta>0\) chosen sufficiently small. Then there are absolute \(0<c<C<\infty\) with
+\[
+ c\frac{\sum_i\ell_i^2}{d}\le p(K)\le C\frac{\sum_i\ell_i^2}{d}.
+ \tag{4}
+\]
+In particular \(p(K)\ge c'/\sqrt N\) when there are \(N\) sides, and this order is attained. Indeed \(\sum\ell_i^2\ge d^2\), and Cauchy gives \(\sum\ell_i^2\ge\operatorname{per}(K)^2/N\), with perimeter bounded below. Delete \(\lfloor\sqrt N\rfloor\) consecutive vertices of a regular \((N+\lfloor\sqrt N\rfloor)\)-gon to obtain the matching order.
+
+\textbf{Proof.} Use the circle centre as origin. Each tangent interval is \([-\ell_i/2,\ell_i/2]\) and each support \(h_i\) tends uniformly to one as \(\delta\downarrow0\). Thus \(P\subset K\times[-4/d,4/d]\) by the longest-side constraint, while \(\{|C|\le1/4,\,|\theta|\le1/(2d)\}\subset P\). It follows that \(V\asymp1/d\) and \(W_i=O(1/d)\). The area, perimeter, widths and \(S_i\) are bounded, and the area is bounded away from zero. The sum of parallel corrections is \(O(\sum\ell_i^4/d)\) since \(\sigma_i\le\ell_i^4/12\). Expansion of each determinant along its tangent column and integration of \(|s|\) on each tangent interval give \(J=O(\sum\ell_i^2)\), since the remaining three edge measures each sum to the bounded perimeter. This proves the upper bound.
+
+For the lower bound consider the measure putting mass \(\ell_i\) at each normal \(u_i\). For any fixed short arc length \(\eta>0\), all arcs of this length have mass at least \(\eta/2\) for small enough \(\delta\). Indeed the normals are the midpoints of the successive central-angle intervals, whose lengths differ from the corresponding chord lengths by a relative \(O(\delta^2)\). The two partial cells cost at most \(2\delta\). Order the sides by decreasing length. Let \(I\) be the shortest initial segment with total length at least \(\eta/8\), so its mass is at most \(\eta/4\) for small \(\delta\). By monotonicity of the lengths their length-weighted average on \(I\) is at least their overall length-weighted average. Hence \(\sum_{i\in I}\ell_i^2\ge c_\eta\sum_i\ell_i^2\).
+
+For each \(i\in I\), choose three further indices \(j,k,l\notin I\) with normals in arcs of length \(\eta\) centred respectively at angles \(2\pi/3,4\pi/3,0\) relative to \(u_i\). Each choice has total edge measure at least \(\eta/4\). These are four distinct indices. Fix \(\eta\) sufficiently small that both triples \((i,j,k)\), \((l,j,k)\) surround zero with all planar balancing weights above \(1/4\), by continuity at the equilateral triple. Also the three rows \((h_a,u_a)\) for \(a=j,k,l\) have a uniformly bounded inverse, by continuity and smallness of \(\delta\).
+
+Take \(s_i\in[\ell_i/4,\ell_i/2]\) and \(s_a\in[-\varepsilon\ell_a,0)\) for the three other positions, with sufficiently small absolute \(\varepsilon>0\). Since \(\ell_a\le\ell_i\), the balanced sums of positions for the two triples are respectively positive and negative. Combining them with strictly positive weights gives a positive balance of all four \((u_a,-s_a)\) and hence a positive cone representation after normalising by the support numbers. The determinant has modulus at least \(c\ell_i\). In fact eliminating \((h_i,u_i)\) using the other three rows changes its last entry by at most \(C\varepsilon\ell_i\), and the determinant of the three-row minor is bounded away from zero. Thus the cone test is strict. Integrating these boxes in \(J\) for the indicated ordered indices gives \(J\ge c\sum_{i\in I}\ell_i^2\). This proves (4).
+
+\clearpage\subsection*{A sharp constant for a single long chord}
+
+From a regular \(q\)-gon on the unit circle delete \(m-1\) consecutive vertices, where \(m\to\infty\) and \(m=o(q)\). Denote the result by \(K\). Then
+\[
+ p(K)=\frac{3L}{m}+\frac{3m}{4q}+o(1/m+m/q).
+ \tag{5}
+\]
+In particular the best constant on this scale within this family is \(3\sqrt L\) in front of \(q^{-1/2}\), attained asymptotically for \(m\sim2\sqrt{Lq}\). This is a claim about the one-chord family. Equation (4) gives the order for unrestricted fine inscribed polygons.
+
+\textbf{Proof.} Write \(h=2\pi/q\), \(d=2\sin(mh/2)\sim mh\), and let \(e\) be the fixed outward normal of the new chord. For the polytope of the cited \S7 use \(w=d\theta/2\). As \(h/d\to0\), the remaining regular normals become dense and impose \(|C|\le1\) in the limit. The new normal imposes \(C\cdot e+|w|\le1\). The domains are uniformly bounded and their indicators converge off boundaries, so
+\[
+ dV\longrightarrow\frac34\int_{|C|\le1}2(1-C\cdot e)\,dC=\frac{3\pi}2.
+\]
+The parallel correction is \(O((qh^4+d^4)/d)=o((h+d^2)/d)\) by the proof of (4).
+
+For the original regular polygon, rescaling \(w=h\theta/2\) instead yields the limiting domain \(|C|+|w|\le1\), of volume \(2\pi/3\), whence \(hV_{\rm reg}\to\pi/2\). Its area tends to \(\pi\) and the parallel correction tends to zero, so \(J_{\rm reg}\sim 2\pi^3 Lh\). Removing quadruples involving any of the \(m\) discarded edges costs \(O(dh)\) in \(J\), by expansion along the last column and the discarded length \(O(d)\). Quadruples involving the new chord at least twice contribute \(O(d^3)\). Both errors are \(o(h+d^2)\).
+
+For quadruples involving the new chord once, place it in the first row and multiply by four. The other three edges have total length tending to \(2\pi\), and their independent length-weighted normals converge to three independent uniform circular directions \(u_2,u_3,u_4\). Couple by uniform angles rounded to the nearest grid normal, retrying the discarded arc. Almost surely the first attempts eventually work, the directions limit to distinct nonantipodal ones, and no exclusions apply eventually. Let \(s_1=dU\), and \(s_j=2\sin(h/2)U_j\) for \(j=2,3,4\), with independent uniforms on \([-1/2,1/2]\), independent of the directions. Expansion along the last column gives
+\[
+ |\det M|/d\longrightarrow |U|\Delta,\qquad
+ \Delta=|\det[(1,u_j)]_{j=2,3,4}|.
+\]
+To check the cone condition, normalise the four putative balancing coefficients to sum to one, with weighted normal and position sums zero. This is equivalent to the cone test for nonsingular \(M\), after rescaling by the positive supports. Write \(\rho\) for the first coefficient. The other three planar weights depend affinely on \(\rho\), with bounded coefficients for this fixed limiting triple almost surely. At zero they tend to the barycentrics \(\lambda_j\) of zero in the limiting triple. Solving the last (position) equation gives
+\[
+ \rho/(h/d)\longrightarrow -\sum_{j=2}^4\lambda_j U_j/U.
+\]
+The denominator and numerator are nonzero almost surely, and \(\rho\to0\). Thus all weights are positive eventually exactly if the other three directions surround zero strictly and the displayed limit is positive. Given the normals and \(U\ne0\), the latter occurs with probability \(1/2\) by symmetry of the other positions. The scaled determinants are uniformly bounded, so dominated convergence applies.
+
+Finally \(\mathbb E|U|=1/4\), and \(\mathbb E[\Delta\mathbf{1}_{\{\mathrm{surround}\}}]=12\pi^2/(2\pi)^3=3/(2\pi)\) by the angular calculation in \href{https://hexagonmath.org/pdf/2612.03104v1\#page=8}{Grenfell, \S6}. Therefore
+\[
+ J=2\pi^3Lh+\frac4{24}d^2(2\pi)^3\frac14\frac12\frac3{2\pi}+o(h+d^2)
+   =2\pi^3 Lh+\frac{\pi^2}4d^2+o(h+d^2).
+\]
+Combine this with \(dV\to3\pi/2\), \(|K|\to\pi\), \(h=2\pi/q\) and \(d\sim mh\) to obtain (5).
+
+\subsection*{Why the infimum is not attained}
+Every fixed polygon has positive limiting probability. In \href{https://hexagonmath.org/pdf/2612.02586v1\#page=3}{Jandhyala's area-one Poisson model}, exclude arrivals with depth below \(t h_i\) on each edge, for fixed \(t>0\). This costs \(e^{-2t}\). Conditional on that event, subtracting \(t h_i\) from later depths gives a fresh cloud. Restoring the shifts takes every fresh optimiser from \((\varepsilon,C,\Theta)\) to \((\varepsilon-t,C,\Theta)\). Since the fresh optimisers form a nonempty compact set almost surely by [J, Lemma 5], and \(h_i>0\) for every side, the probability that all shifted optimisers fit tends to one as \(t\to\infty\) under the fresh law. In particular it is positive for some finite \(t\). Thus the infimum is unattained.
+\par\medskip
+{\small\color{slate}\textit{Provenance.} This supplement is AI-generated.
+OpenAI Codex developed the arguments and performed the checks.
+The byline records contributor credit. The probability proofs are written
+arguments. The repository documents the scope of the separate Lean checks.
+There has been no external peer review.\par}
+\end{document}

@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{gray}{.16}
+\definecolor{slate}{gray}{.32}
+\hypersetup{pdftitle={A uniform bound for the polygon transition},pdfauthor={Mack Grenfell (contributor)},
+ pdfsubject={AI-generated research supplement, 17 December 2026},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape A uniform bound for the polygon transition}
+\fancyhead[R]{\color{slate}\small\thepage}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+\begingroup\centering
+{\fontsize{23}{27}\selectfont\bfseries\color{charcoal}A uniform bound for the\\polygon transition\par}
+\vspace{6pt}
+{\large Mack Grenfell\par}
+{\small Supplementary note\enspace$\cdot$\enspace17 December 2026\par}
+\endgroup
+\vspace{7pt}
+Let $K_q$ be a regular polygon with $q$ sides and inradius one. Draw $n$ independent uniform points in $K_q$. Write $P_n(K_q)$ for the probability that \textbf{some} smallest similar copy enclosing the points lies inside $K_q$. Translations, rotations and positive dilations are allowed. Let $P$ be the limiting probability defined by the marked Poisson process in \S2 of the \href{https://github.com/macklpgr/polygon-disk-transition/blob/v1/paper/main.pdf}{paper}. Unqualified section references are to \href{https://hexagonmath.org/2612.03154v1}{the transition preprint}.
+
+\textbf{Theorem.} There is an absolute constant $C$ such that for every $q\ge3$ and $n\ge2$,
+\[
+\left|P_n(K_q)-P(2\pi^2 n/q^2)\right|\le C(n^{-1}+q^{-1}).
+\]
+Two almost equally good copies can have very different centres. Following the winner under a small perturbation can therefore be difficult. Instead, we calculate the density of winners by spreading the mass of each sample over a range of translations and angles. The resulting expression is stable even near a tie. Exact ties in the finite problem need a separate argument.
+
+\section*{1. Counting samples by their optimal pose}
+
+Put $K=K_q$, $h=2\pi/q$, $A=nh^2/2$, $b=\min(1,A)$. A pose is $p=(v,w)\in\mathbb R^2\times(\mathbb R/A\mathbb Z)$, with measure $dp=d^2v\,dw$ and with $|w|$ the distance to zero on that circle. Use two experiments.
+
+\par\noindent\(\bullet\)\enspace In the finite experiment the measure on all ordered planar samples is $d\Lambda_n=dX_1\cdots dX_n/|K|^n$. The score $F_n(p)$ is the paper's $G_n(v,w/A)$. Thus $1-F_n(p)/n$ is the minimum covering scale at translation $v/n$ and angle $hw/A$.
+\par\noindent\(\bullet\)\enspace In the limit experiment use the paper's $F_A(v,w/A)$, denoted here by $F(p)$. Allow signed depths. The measure $\Lambda$ restricted to clouds with all depths at least $c$ is $e^{-2c}$ times the law of the rate-two marked Poisson process on $[c,\infty)$, for each real $c$. The void probabilities make these restrictions consistent, so they define a measure on their increasing union as $c\to-\infty$.
+
+With $t=w/A$, $e_j$ the outward unit normals of $K$, $R_\theta$ planar rotation and $d(x)$ the distance to the nearest integer, the two scores are
+\[
+\begin{aligned}
+F_n(v,w)&=\min_{i\le n,\,j}\{n-(nX_i-v)\cdot R_{ht}e_j\},\\
+F(v,w)&=\min_{i\ge1}\{z_i+u_i\cdot v+A[d(x_i-t)^2-x_i^2]\}.
+\end{aligned}
+\]
+The marks are independent pairs of a uniform unit direction $u_i$ and a uniform phase $x_i\in[-1/2,1/2)$, independent of the depths $z_i$.
+
+Write $S_n,S$ for the score maxima. The infinite experiment has a unique maximiser almost everywhere by the uniqueness lemma in \S4 applied at each integer cutoff after a depth shift. In the finite experiment choose a measurable maximiser equivariantly under translations, rotations and positive dilations. For instance, outside the null set $X_1=X_2$ use the direction of $X_2-X_1$ as an angular origin and take the least nonnegative optimal angle relative to it modulo $h$. Then take the lexicographically first optimal centre in that frame. These successive minima are measurable by compactness and the measurable maximum theorem, using the closed interval $[0,h]$ with identical endpoints for the angular search. Write $p_\ast=(v_\ast,w_\ast)$ for the chosen pose in either experiment.
+
+The pose marginal under a lower score cutoff is translation and rotation invariant. For the finite experiment rotating the sample rotates its centres and adds a common amount to its angular coordinates. In the limit experiment the change of marks in \S6 of the paper with depth shift parameter zero translates the argument of $F$ and preserves $\Lambda$. Indeed its depth increment has mean zero over the marks. To restrict the image to depths at least $c$, start with the old depths at least $d$ chosen so that $c-\sup |\text{increment}|>d$. The extra void costs $e^{-2(c-d)}$, and the surviving process maps to a fresh process above $c$. These marginals are locally finite. On a bounded pose set with the score bounded below, finite samples are confined to a bounded disk, and limiting clouds have a common lower depth bound. Translation invariance in the plane followed by angular invariance therefore gives constant multiples of $dp$.
+
+Dilation of the finite sample by $r>0$ multiplies its measure by $r^{2n}$, its optimal covering scale by $r$ and pose volume by $r^2$. A depth shift by $s$ multiplies the measure of the shifted set of clouds by $e^{-2s}$. Consequently, for constants $C_n,C_A$ depending also on the parameters,
+\[
+\begin{aligned}
+\Lambda_n(p_\ast\in dp,S_n\ge s)&=C_n(1-s/n)_+^{2n-2}dp,\\
+\Lambda(p_\ast\in dp,S\ge s)&=C_A e^{-2s}dp.
+\end{aligned}
+\]
+Thus $C_n$ and $C_A$ measure the mass per unit pose volume at score cutoff zero.
+
+Put $m(v)=\max_j e_j\cdot v$ and $H=H_q(w/A)$, where $H_q(t)=\cos(h(1/2-|t|))/\cos(h/2)$ for centred $t$. By \S3 the chosen finite optimum fits just when its scale is at most $(1-m(v)/n)/H$. This forces the sample into $K$. In the limiting experiment $S\ge |v|+c_A(w)$ forces nonnegative depths, with $c_A(w)=|w|-w^2/A$. The measures restricted to samples in $K$ and clouds of nonnegative depths are exactly the two laws of interest. Write $P_n^{\rm sel}$ for the probability of success for the chosen finite optimum. Integration gives
+\[
+\begin{aligned}
+P_n^{\rm sel}&=C_n J_n,&
+J_n&= |K|\frac{n}{2n-1}\int H_q(w/A)^{-(2n-2)}\,dw,\\
+P(A)&= C_A J,& J&=\frac{\pi}{2}\int e^{-2c_A(w)}\,dw.
+\end{aligned}\tag{1}
+\]
+Both angular integrals extend over one period. For the finite translation integral use $|\{v:m(v)\le r\}|=|K|r^2$ for $r\ge0$.
+
+All constants in the estimates below are absolute. For sufficiently small $h$ and sufficiently large $n$,
+\[
+J_n+J=O(b),\qquad |J_n-J|=O\big(b(h^2+1/n)\big).\tag{2}
+\]
+Indeed $|K|=q\tan(h/2)=\pi+O(h^2)$, and by the uniform relative cosine estimate in \S3,
+$(2n-2)\log H=2c_A(w)(1+O(h^2+1/n))$.
+Now $|w|/2\le c_A(w)\le |w|$. Apply the mean value theorem and integrate.
+
+\section*{2. Redistributing the mass}
+
+Set $\psi(s)=\min(1,s_+)$, $\phi(s)=\psi(1+s)$. For a score function $f$ with maximum $s$ write
+\[
+D(f)=\int\phi(f(p))\,dp,\qquad W(f)=\frac{\psi(s)\phi(f(0))}{D(f)}.
+\]
+Put the quotient equal to zero for $s\le0$. For either score, whenever $s>0$,
+\[
+D(f)\ge c_0 b.\tag{3}
+\]
+Indeed on a fixed small ball in the translation variable and a small angular neighbourhood of a maximiser the score is at least $-1/2$. In the limit this follows from the Lipschitz bound in $|v|+|w|$. In the finite problem the winning scale is at most one. Changing the pose by $(\delta v,\delta w)$ costs at most $|\delta v|+n(H_q(\delta w/A)-1)\le |\delta v|+2|\delta w|$ in score, by covering the old polygon with the new one. We take $h$ small throughout. The denominators are finite by boundedness of feasible translations for finite samples and by the anchor argument of \S3 after a depth shift for the limit.
+
+Put
+\[
+\gamma_n=\int_0^1(1-s/n)^{2n-2}ds,\qquad \gamma=\int_0^1 e^{-2s}ds.
+\]
+Let $\mathbb E_n^+$ denote expectation for independent uniform observations in $(1+1/n)K$, and $\mathbb E^+$ expectation for the marked process starting at depth $-1$. Then
+\[
+C_n \gamma_n=(1+1/n)^{2n}\mathbb E_n^+ W(F_n),
+\qquad C_A \gamma=e^2\mathbb E^+ W(F).\tag{4}
+\]
+To prove this, start with the ambient measure of samples weighted by $\psi(s)$. Spread each sample's mass over poses $p=(v,w)$ in proportion to $\phi(f(p))\,dp$. The mass per unit pose volume starts at $C_n \gamma_n$ or $C_A \gamma$, by integrating the lower cutoff formulas. It ends at a constant density by the same translation and rotation invariances.
+
+The two densities agree. To see why, consider how much mass moves by a given displacement. After integrating out both angular coordinates, the induced measure on $(v_\ast,v-v_\ast)$ is invariant under translations of its first coordinate. For any fixed Borel set of displacements the resulting measure in $v_\ast$ is translation invariant and locally finite, hence proportional to area. Thus the joint measure is the product of area and a finite measure on displacements. Replacing $v_\ast$ by $v=v_\ast+(v-v_\ast)$ gives the same first marginal. Dividing by the common angular length $A$ proves the assertion. Evaluating the final density at pose zero gives $\int W(f)\,d\Lambda_n$ or $\int W(f)\,d\Lambda$, since invariance makes this integral identical at every pose. Restrict to $f(0)\ge-1$ and normalise to obtain (4). In particular (3) gives $C_n+C_A=O(1/b)$.
+
+\section*{3. Coupling the scores}
+
+The following estimates work for either starting depth $-\ell$, where $\ell=1$ in (4) and $\ell=0$ for the original experiment. Couple the uniform sample in $(1+\ell/n)K$ and the Poisson process as in \S3 except for the ordered depths. More explicitly, round $u_i$ to its nearest normal $e_{j_i}$, put $x_{qi}=x_q(x_i)$, and use
+\[
+x_q(x)=h^{-1}\arctan(2x\tan(h/2)),\qquad
+X_i=\frac{1-z_{ni}/n}{\cos(hx_{qi})}R_{h x_{qi}}e_{j_i}.
+\]
+This gives uniform face indices and the required angular density proportional to $\sec^2(hx)$ within a face. For independent rate-one exponentials $E_i$ set $T_i=\sum_{k\le i}E_k$ and
+\[
+z_i=-\ell+T_i/2,\qquad
+z_{ni}=n\left[1-(1+\ell/n)\exp\left(-\sum_{k\le i}\frac{E_k}{2(n-k+1)}\right)\right]\quad(i\le n).
+\]
+These have the required laws. The negative log of the squared radial fraction is rate-one exponential, and sorting $n$ such exponentials gives independent spacings of rates $n,n-1,\ldots,1$ by memorylessness. The radial fraction here uses the radius of the enlarged polygon. Sorting the observations by increasing depth preserves the scores and the event of uniqueness. For $i\le n/2$,
+\[
+|z_{ni}-z_i|\le C(1+i+T_i)^2/n.\tag{5}
+\]
+This follows by comparing the exponent to $T_i/(2n)$ and using $0\le x-(1-e^{-x})\le x^2/2$ for $x\ge0$.
+
+There is a random integer $R\ge1$ with exponentially decaying tail, uniformly even conditional on any two specified directions $u_i,u_j$, with these properties.
+
+\par\noindent\textit{1.}\enspace The sixteen anchors from \S7, using the first arrival in each of eight equal arcs with each of the two phase signs of magnitude above $3/8$, are present by index $R$.
+\par\noindent\textit{2.}\enspace For every $i\ge R$, $i/2\le T_i\le2i$.
+
+Take the maximum of the last required arrival index and one plus the last violation of the second condition, using zero if there is none. The first tail is bounded by a union of sixteen geometric tails even after omitting two prescribed indices. The second follows from exponential moment bounds and a geometric sum. No independence between $R$ and the marks is required.
+
+On $R\le c n$ with a sufficiently small absolute $c>0$, there are absolute $B,L$ such that for sufficiently small $h$ we have
+\[
+\begin{aligned}
+\{F_n\ge-1\}\cup\{F\ge-1\}&\subset\{ |v|+|w|\le BR\},\\
+\sup_{|v|+|w|\le BR}|F_n-F|&\le C R^2(h+1/n).
+\end{aligned}\tag{6}
+\]
+On this set the scores are determined by the first $LR$ observations. Here and in what follows the constants are chosen in the order $B,L,c$, increasing $B,L$ and then shrinking $c$ as necessary.
+
+For the first inclusion, the chosen anchors have depths at most $2R$ by (5). In either problem choose an anchor in the arc opposite $v$ and with phase sign matching $w$. Its limiting score is at most $2R-|v|/\sqrt2-|w|/4$. Its finite score is at most $2R-|v|/2-|w|/8$ using the normal nearest the original radial direction at the trial rotation. Indeed the angle between this normal and $u_i$ is at most $3h/2$, the corrected phase $x_{qi}$ has the same sign and no smaller magnitude than $x_i$ by concavity of arctangent on the positive axis, and for this phase $d(x_{qi}-t)^2-x_{qi}^2=t^2-2x_{qi}t\le-|t|/4$. Use the uniform estimate from \S3 for the score of observation $i$ at zero translation,
+\[
+z_{ni}+(1-z_{ni}/n)A\big[d(x_{qi}-t)^2-x_{qi}^2\big](1+O(h^2)).
+\]
+These estimates hold even for unbounded translations. Throughout $|v|+|w|\le BR$ any individual finite score lies within $|v|+2|w|$ of its own depth, by the relative cosine estimate and $z_{ni}\ge-1$. The same bound holds in the limit. The first observation thus bounds both minima by $(2+2B)R$, and at $i=LR$ the depths exceed $(2+4B)R$ by (5), the lower bound on $T_i$ and the choices of $L,c$. Deeper observations cannot tie or improve the minimum. Choose $L$ an integer and $c$ small enough that $LR\le n/2$.
+
+For the retained observations $T_i=O(R)$, $|z_{ni}|=O(R)$ and $|X_i|\ge1/2$. Write $f_t(x)=d(x-t)^2-x^2$ on the centred period, $t=w/A$. The phase correction satisfies
+\[
+|x_q-x|\le C h^2(1/2-|x|),\qquad |f_t(x_q)-f_t(x)|\le C h^2|t|.\tag{7}
+\]
+Here $x_q$ abbreviates $x_q(x)$. For the first inequality differentiate the inverse transform from \S3. Its derivative is $1+O(h^2)$ and the endpoints are fixed. The second inequality follows by taking the slope $-2t$ where the shifted phase is unwrapped. If the segment from $x$ to $x_q$ meets any wrapped part, then $1/2-|x|\le |t|+|x-x_q|$, so the first bound gives $|x-x_q|=O(h^2|t|)$. The piecewise linear function $f_t$ has slopes bounded by two. This proves (7) even if $A$ is unbounded. At zero translation the score errors are therefore at most
+\[
+C\big[R^2/n + |w|(h^2+R/n)\big]
+\]
+by (5) and the relative cosine estimate. To add translation, both the original and translated minimising normals differ from $u_i$ by $O(h+|v|/n)$. They are nearest to the directions of $X_i$ and $X_i-v/n$, whose angular difference is $O(|v|/n)$ because $|v|/n$ is small. Bracketing the translated minimum by the two normals adds an error $O(|v|(h+|v|/n))$ beyond the limiting linear term. This proves (6).
+
+Use (6) with $\ell=1$. The region there has pose volume at most $C b R^3$, and both score maxima are at least $-1$ by testing zero. Thus on the good event their difference and the difference at zero are at most $\delta=C R^2(h+1/n)$, and the Lipschitz property gives $|D(F_n)-D(F)|\le C b R^3\delta$. By (3),
+\[
+b|W(F_n)-W(F)|\le C(1+R^3)\delta.
+\]
+If one maximum is nonpositive, the other contributes at most $C\delta/b$ directly. On the exceptional event use (3) alone. Taking expectations, using the exponential tail and $(1+1/n)^{2n}=e^2+O(1/n)$, $\gamma_n=\gamma+O(1/n)$, proves
+\[
+b|C_n-C_A|=O(h+1/n).
+\]
+Equations (1)--(2) give the theorem for the chosen pose.
+
+\section*{4. Allowing every optimal pose}
+
+The finite sample can have multiple optimal copies. We prove that the probability of this is $O(h+1/n)$ in the original experiment. Work first with labelled observations before sorting. The best scale $r(X)$ is Lipschitz in the observations by the inball property. By Rademacher's theorem it is differentiable almost everywhere. At such a point the gradient of $r$ belongs, for \textbf{every} optimal pose, to the convex hull of the active gradients for the scale at that fixed pose. Indeed the latter scale is a finite maximum of linear functions of $X$ plus constants, majorises $r$, and agrees there. The one-sided directional derivative inequalities and separation give the claim. Each active gradient is a unit outward normal in the two-coordinate block of a contacting observation, zero elsewhere. Moreover the blocks of $\nabla r$ sum to zero by translation invariance, and the gradient is nonzero by Euler's identity $X\cdot\nabla r=r>0$.
+
+If only two blocks are nonzero, their directions are opposite. Each is a nonnegative combination of one normal or two adjacent normals at its contact. Thus some pair of active observations has radial directions from the optimal centre within $O(h)$ of being antipodal.
+
+If at least three blocks are nonzero, at each optimum at most one observation can be at a vertex, almost surely. Two distinct vertex observations already determine the copy up to a finite choice by specifying the two vertices. A third observation on its boundary is null by independence, and there are finitely many assignments. Any two optimal poses consequently share a nonzero block corresponding to an edge interior at both. Its direction fixes the orientation modulo $h$. If centres differ, the midpoint centre for that orientation is also optimal by convexity. Every active normal at the midpoint must be perpendicular to the centre difference, since the corresponding inequality is tight at both endpoints. The gradient relation then forces an antipodal pair of normals at two distinct observations. Again their radial directions from the midpoint are within $O(h)$ of being antipodal.
+
+Apply (6) with $\ell=0$ on $R\le cn$. Every optimal centre has length at most $BR/n$ in the original coordinates and every active observation is among the first $LR$. Their radial directions from the centre differ from the coupled $u_i$ by $O(h+R/n)$, as in the translation estimate. Nonuniqueness therefore requires $|u_i+u_j|\le C(h+R/n)$ for some distinct $i,j\le LR$, except on $R>cn$ or a null event. For each integer $r\ge1$ and each pair among the first $Lr$, condition on $u_i,u_j$. The tail bound for $R$ is uniform under this conditioning. The two independent uniform directions before conditioning satisfy $\Pr(|u_i+u_j|\le y)\le C y$. Summing over $R=r$ bounds the probability by
+\[
+O(e^{-c'n})+ C\sum_{r\ge1} r^2 e^{-c''r}(h+r/n)=O(h+1/n).
+\]
+This proves the claimed rate for the existential event. Enlarging the constant covers all bounded $n$ or $q$.
+
+\section*{Consequences}
+
+The paper's endpoint expansions transfer directly to finite samples in the following ranges, with $n,q\to\infty$.
+
+\par\noindent\(\bullet\)\enspace If $\sqrt n=o(q)$ and $q=o(n)$, then $P_n(K_q)=1/2-\kappa A+o(A)$.
+\par\noindent\(\bullet\)\enspace If $q^2=o(n)$ and $n=o(q^3)$, then $P_n(K_q)=L+L/A+o(1/A)$.
+
+Here $\kappa=(45\log 2-28)/36$ and $L=17/192+(\log 2)/12$. In each case the error in the theorem is of smaller order than the displayed correction. The proof gives no numerical value for the absolute constant.
+
+\href{https://hexagonmath.org/2612.02586v1}{Jandhyala, \S\S6 and 9} treated fixed polygons and anticipated the difference between the two orders of limits. The \href{https://hexagonmath.org/2612.03104v1}{earlier polygon paper, Theorem 7} gives a different bound near the disk for general convex bodies. The estimate here uses regularity of the polygon throughout.
+
+\par\medskip
+{\small\color{slate}\textit{Provenance.} This supplement is AI-generated.
+OpenAI Codex developed the arguments and performed the checks.
+The byline records contributor credit. The probability proofs are written
+arguments. The repository documents the scope of the separate Lean checks.
+There has been no external peer review.\par}
+\end{document}

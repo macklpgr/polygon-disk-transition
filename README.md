@@ -8,7 +8,15 @@ Choose points uniformly in a regular polygon. Translate, rotate and scale anothe
 
 For a disk, the answer approaches one half. For a polygon with many sides and a much larger sample, it approaches about 0.1463. The difference persists because a small rotation can change which face touches a point. The scale of that change is the square of the angle between consecutive faces.
 
-## Result
+## New notes · 17 December 2026
+
+* [Uniform error bound](notes/uniform.pdf). For $a=2\pi^2n/q^2$ the difference between the finite probability and $P(a)$ is $O(1/n+1/q)$.
+* [Shape of the curve](notes/curve.pdf). The curve decreases strictly for $0<a\le5.7$ and for all sufficiently large $a$. It stays below $1/2$ for every positive $a$. The coefficient of $a^{-2}$ at infinity is approximately $-2.041054$. Whether it decreases throughout is open.
+* [One chord](notes/chord.pdf). Delete just one vertex of each regular polygon. Taking the sample limit first and then increasing the number of sides gives $L(1-3^{-3/2})$ instead of $L$. By deleting a growing block one can drive the limit to zero.
+
+These are separate AI-generated supplements. [Proofs, checks and scope](notes/README.md) · [Ellipses and other convex bodies](https://github.com/macklpgr/enclosing-polygons/tree/main/notes)
+
+## Result in the original paper
 
 Suppose both the sample size $n$ and the number of sides $q$ tend to infinity. With $a=2\pi^2n/q^2$, the probability equals $P(a)+o(1)$. One marked Poisson process describes the whole function. It is real analytic at every positive finite argument. Its endpoint expansions are
 

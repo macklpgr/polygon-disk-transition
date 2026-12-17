@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor}
+
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{gray}{.16}
+\definecolor{slate}{gray}{.32}
+\hypersetup{pdftitle={The shape of the polygon transition},pdfauthor={Mack Grenfell (contributor)},
+ pdfsubject={AI-generated research supplement, 17 December 2026},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape The shape of the polygon transition}
+\fancyhead[R]{\color{slate}\small\thepage}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+\begingroup\centering
+{\fontsize{23}{27}\selectfont\bfseries\color{charcoal}The shape of the polygon transition\par}
+\vspace{6pt}
+{\large Mack Grenfell\par}
+{\small Supplementary note\enspace$\cdot$\enspace17 December 2026\par}
+\endgroup
+\vspace{7pt}
+Let $P(a)$ be the limiting fit probability for regular polygons from \href{https://hexagonmath.org/2612.03154v1}{\emph{When does a regular polygon behave like a disk?}}, with $a=2\pi^2 n/q^2$. We use its marked process, uniqueness theorem and contact law. References to v1 are to that preprint.
+
+\textbf{Theorem 1.} Write \(L=17/192+\log(2)/12\). As $a\to\infty$,
+\[
+ P(a)=L+L/a+(3L-B)/a^2+o(a^{-2}),\qquad B\approx2.47996569792930.
+\]
+The expansion differentiates term by term to every fixed order, with differentiated remainder \(o(a^{-2-k})\) at order \(k\). In particular the curve is eventually strictly decreasing and strictly convex. The value of $B$ is given by the integral below. The coefficient \(3L-B\) is strictly negative by an analytic bound below. Theorem 2 proves strict decrease also on $0<a\le5.7$. Whether $P$ decreases everywhere remains open.
+
+\section*{The circle of planar optima}
+
+Use \(t\in\mathbb R/\mathbb Z\), \(w=at\), \(c(w)=|w|-w^2/a\) on \([-a/2,a/2]\), extended periodically, and \(I_a=\int_{-a/2}^{a/2}e^{-2c(w)}dw\). Put
+\[
+ H(t)=\max_v\min_i \{z_i+u_i\cdot v+a[d(x_i-t)^2-x_i^2]\},\quad
+ G=\max_t H(t),\quad Y=e^{2H}.
+\]
+Each input changes by at most \(c(a(t'-t))\), so the same holds for \(H\). By the finite reduction, the profile on a period is piecewise quadratic, with second derivative \(2a\) and downward jumps of the derivative. In fact after subtracting \(at^2\) it is the lower envelope of affine functions indexed by surrounding triples and lifts. This follows directly by averaging with positive barycentric weights and choosing any active surrounding triple, as in v1. Almost surely all local minima are inside smooth pieces with a unique active triple. Indeed differing triples have different coefficients of the depths, and differing lifts of one triple give distinct affine functions almost surely by absolute continuity of the phases. Equal slopes across a tie cannot give a genuine breakpoint. An interior stationary point tied to another triple requires one more depth equality. One tied to a lift change satisfies a nontrivial phase equality since all barycentric weights are in \((0,1)\). Local minima have distinct heights, since the minimum on a piece of triple \(I\) with lifts \(k_i\) has value
+\[
+ \sum\lambda_i[z_i+a((x_i-k_i)^2-x_i^2)]-a(\sum\lambda_i(x_i-k_i))^2.
+\]
+Different triples have different depth coefficients. For the same triple, subtracting the two expressions gives a nonconstant affine function of phases unless the lifts differ by a common integer, just a period shift. Apply these arguments to all finite subsets before localisation.
+
+Let \(V^+(Y)\) denote positive variation over one period. At any nonglobal local minimum \(t\), follow the two directions separately until first reaching a height strictly below \(H(t)\), using the infimum of such times as the endpoint. Write \(R_t\) for the smaller of the two maxima above \(H(t)\) on these two arcs. Compactness and the strict minimum ensure that these are well-defined and positive. For the global minimum take the term indexed by it separately. The deterministic relation is
+\[
+ e^{2G}=V^+(Y)+\sum_{t\text{ local min}}Y(t)
+ \left[\mathbf{1}_{\rm global\ min}-\mathbf{1}_{\rm nonglobal}(e^{2R_t}-1)\right].
+\]
+Indeed, lower a horizontal level from above the highest peak. Each peak creates a component of the superlevel set. Each nonglobal minimum merges two distinct components. Their highest peaks are exactly the maxima above the minimum along those two arcs. Keep the taller peak and discard the lower, breaking ties arbitrarily. The global minimum closes the circle. Thus all but one peak are discarded once each. Positive variation is the sum of peak values less the sum of minimum values.
+
+\section*{Counting under a fit}
+
+Set \(A=|\det(u_2-u_1,u_3-u_1)|\) and let \(U\) indicate strict enclosure of zero by these three directions. The probability law \(Q\) has three zero-depth contacts, with directions weighted by \(A\mathbf{1}_U\) against independent uniforms, independent uniform phases and independent residual rate-two marked process above zero. Write \(b_i=-2x_i\), \(\beta=\sum\lambda_i b_i\) and \(f\) for the density of \(\beta\) at zero given the directions. Define \(\mathcal E_0\) by averaging the directions under \(Q\), then using the conditional contact phases given \(\beta=0\) and the same residual process, multiplying by \(f\) inside the expectation. Explicitly eliminate \(b_j\) with largest \(\lambda_j\), keep the other two uniform, set \(b_j=-\sum_{i\ne j}\lambda_i b_i/\lambda_j\), and multiply by \(\mathbf{1}_{|b_j|<1}/(2\lambda_j)\), bounded by \(3/2\).
+
+At a prescribed \(t\) root the cloud at its planar optimiser, writing \(\mathcal C_t\) for the marks after subtracting \(t\) from phases, recentering the translation and subtracting the score, as in v1 \S6. Write \(D\) for the global fit indicator. For nonnegative measurable \(F\), first compute
+\(\mathbb E[D e^{2(H(t)-G)}F(\mathcal C_t)]\), then integrate \(t\) over a period.
+Insert three surrounding contacts and use their depths for score \(s\) and translation \(v\), with Jacobian \(A\) and intensity factor \(2^3/3!\). In the original mark coordinates the lower graph is
+\(h=s-u\cdot v-a[d(x-t)^2-d(x)^2]\).
+Its integral over the marks is \(s\). When \(h\) goes negative, the original positive-depth process has the void probability \(e^{-2\int h_+}\) and residual process above rooted depths \((-h)_+\). Using a full residual process on positive rooted depths gives exactly the factor \(e^{-2s}\) instead. Indeed a point in the added strip has negative original depth, impossible on a fit by the depth-increment bound. The contact restrictions \(h_i\ge0\) drop out for the same reason. This argument uses the fit inequality for the transformed root and only the almost surely unique optimum on original admissible clouds. With any translation-equivariant choice on ties (for instance, first maximising phase relative to the root using a fixed half-open period, with the planar translation unique), that inequality still excludes negative depths. After fixing the rooted cloud, let \(V_*,t_*,G_*\) be its optimal displacement and score. Integrate \(e^{-2s-2G_*}\) over \(s+G_*>|v+V_*|+c(a(t+t_*))\) and all \(v\). The result is \((\pi/4)e^{-2c(a(t+t_*))}\). Integrating over \(t\) and including the Jacobian and counting factors now gives
+\[
+ \boxed{\int_0^1 \mathbb E[D e^{2(H(t)-G)} F(\mathcal C_t)]dt=\frac{I_a}{2a}\,\mathbb E_Q F.}
+\]
+Here \(\mathbb E A\mathbf{1}_U=3/(2\pi)\) from sign symmetry or direct gap integration. For a sum over local minima instead of a time integral the right side is \((I_a/2a)2\mathcal E_0 F\). Indeed integrate the phase of contact \(j\) using \(\beta(t)=0\), whose solutions inside unwrap cells give \(dx_j=dt/\lambda_j\). Translate the other two phases by \(-t\). The cell restrictions simply give the indicator that the solved centred phase lies in its allowed interval. This counts each isolated minimum with its own time, even if several belong to one triple.
+
+Taking \(F=e^{2G_*}\) gives \(P(a)=(I_a/2a)\mathbb E_Q e^{2G_*}\). Alternatively apply the variation identity multiplied by \(D e^{-2G}\). At a smooth time \(Y'=2a\beta Y\). Thus
+\[
+ P(a)=\frac{I_a}{2a}\{2La+2\mathcal E_0[\mathbf{1}_{\rm global\ min}-\mathbf{1}_{\rm nonglobal}(e^{2R}-1)]\}.
+\]
+Here \(R=R_0\) on the rooted profile. For the variation term \(\mathbb E_Q|\beta|=2L\), since \(A|\beta|=|\det((u_i,b_i)_{i=1}^3)|\), and one quarter of independent row sign choices give \(U\). Use the endpoint determinant integral in v1 \S10.
+
+\section*{A uniform integrability argument}
+
+Here and below work at the minimum root with \(\beta=0\). Denote the centred coordinate by \(w\), with parameter dependence understood. If the minimum is nonglobal, each of its two arcs has endpoints at height zero, and their lengths sum to at most \(a\). Each arc attaining height at least \(R\) must have length at least twice the inverse of \(c\) on \([0,a/2]\) at \(R\). Thus
+\[
+ R\le 3a/16.
+\]
+Take a peak attaining the smaller maximum, with centred coordinate \(w\). Averaging the three unwrapped zero-contact inequalities yields \(R\le w^2/a\) because \(\beta=0\). Consequently
+\[
+ 0<R\le \min(w^2/a,3a/16)\le(4/5)c(w).
+\]
+For the last inequality split at \(|w|=3a/8\).
+
+The residual void exponent for a proposed score \(s\ge0\) and translation \(v\) at \(w\) is
+\[
+ \Lambda=2\mathbb E(s-u\cdot v-\delta)_+=s+\mathbb E|s-u\cdot v-\delta|,
+ \qquad \delta=a[d(x-w/a)^2-x^2].
+\]
+The distribution of \(\delta\) is uniform on \([-c,c]\) by its two affine branches, independently of \(u\). For \(0\le s\le4c/5\), Jensen and symmetry give
+\[
+ \Lambda\ge 2s+(c-s)^2/(2c)\ge 2s+c/50,
+ \qquad \Lambda\ge s+2|v|/\pi.
+\]
+For $c=0$ the first bound reduces to $\Lambda\ge 2s=0$. Take weights \(99/100\) and \(1/100\) to deduce
+\[
+ \Lambda\ge 2s+ (|w|+|v|)/200,
+\]
+using \(c\ge |w|/2\). Uniformly over all contacts and all \(a\ge1\), there exists $\eta>0$ such that
+\[
+ \mathbb E_{\rm res}\left[(a(e^{2R}-1)\mathbf{1}_{\rm nonglobal})^{1+\eta}\right]\le C.
+\]
+Indeed index unit boxes in \((w,v_1,v_2,s)\) by integer lower corners. For each box meeting the deterministic region of the last upper bounds for \(R=s\), choose any representative there. An actual feasible point implies residual feasibility at this representative with score lowered by four, by the Lipschitz bounds. Reducing the score by four costs at most eight in the exponent. Within the box,
+\(a(e^{2R}-1)\le2w^2e^{2R}\).
+Take \(\eta=1/1000\). The remaining exponential after taking expectations decays in \(|w|+|v|\), since \(s\le|w|\), and the number of possible score boxes is at most \(2+|w|\) up to rounding. The sum is finite. For the global minimum event one needs residual feasibility at \(w=a/2\) of height at least zero. The identical net in \(v\) alone bounds that probability by \(C e^{-a/400}\). The constants in these rough bounds are used only for integrability.
+
+\section*{Local limit and evaluation}
+
+For fixed contacts, solve \(u_i\cdot p+b_i=0\) for \(i=1,2,3\), possible and unique by \(\beta=0\). Let
+\[
+ T_\pm=\inf_{\pm g\cdot(p,1)<0} z/|g\cdot(p,1)|,\qquad
+ m(p)=\mathbb E_g|g\cdot(p,1)|,\qquad g=(u,b).
+\]
+The infima are over the residual cloud. They are independent rate-\(m(p)\) exponentials by Poisson splitting and sign symmetry. For the unwrapped linear translation problem at fixed \(w\), the value is bounded above by zero using the contacts. Equality requires \(v=wp\) by strict planar enclosure and holds exactly for \(-T_-\le w\le T_+\). On any fixed compact interval of \(w\), for all sufficiently large \(a\), the actual profile equals that linear profile plus \(w^2/a\). Indeed the zero contacts bound all relevant translations on compact intervals by strict planar enclosure, testing translation zero gives a lower bound, and only points in a bounded initial segment then matter. Those phases eventually avoid the wrap.
+
+It follows that the first exits from nonnegative height converge on either side to \(T_\pm\). In fact the height is \(w^2/a\) up to those points, negative at any fixed distance beyond them for large \(a\), and bounded by \(w^2/a\) throughout. Thus \(aR\to\min(T_+,T_-)^2\) almost surely. The uniform integrability argument gives
+\[
+ a\mathcal E_0[(e^{2R}-1)\mathbf{1}_{\rm nonglobal}]\to
+ 2\mathcal E_0\min(T_+,T_-)^2=\mathcal E_0[m(p)^{-2}]=:B.
+\]
+Taylor expansion under the integral gives \(I_a=1+1/a+3/a^2+O(a^{-3})\), using \(e^{-2w+2w^2/a}\le e^{-w}\) on \([0,a/2]\). Substitution proves the expansion.
+
+To reduce \(B\), apply the change \(b_i=\beta-u_i\cdot p\), with Jacobian \(A\), and evaluate at \(\beta=0\). The extra factor \(A\) changes the angular weight to \(A^2\mathbf{1}_U\). Write \(r=|p|\) and \(y=\pi\) for \(r\le1\), \(y=2\arcsin(1/r)\) for \(r>1\). Modulo row signs, the three directions lie in an interval of width \(y\) about the perpendicular to \(p\), because \(|u_i\cdot p|<1\). One quarter of signings enclose. On enclosure \(A=\sum_{i<j}|\sin(\theta_i-\theta_j)|\). Thus
+\[
+ B=\frac1{24\pi}\int_0^\infty \frac{r T(y)}{m(r)^2}\,dr,\qquad
+ T(y)=\tfrac32 y(y^2-\sin^2 y)+6[y(5+\cos y)-(7-\cos y)\sin y].
+\]
+Indeed \(T\) is the integral of that squared sum on \([0,y]^3\). There are three squared terms, each \(y(y^2-\sin^2 y)/2\), and six cross terms, each \(\int_0^y(2-\cos x-\cos(y-x))^2dx\). The prefactor is \(2\pi/(8\cdot(3/(2\pi))\cdot4\pi^3)\).
+
+Integrating the uniform last coordinate shows \(m=1/2+r^2/4\) up to one, and \(m=D(h)/(2\pi\sin^2h)\) above one, where \(h=y/2\) and \(D(h)=(1+2\sin^2h)h+3\sin h\cos h\). Hence
+\[
+ B=\frac43+\frac{\pi^2}{12}+\frac\pi6\int_0^{\pi/2}
+   \frac{\sin h\cos h\,T(2h)}{D(h)^2}\,dh.
+\]
+The integral is positive. In particular \(B>3L\).
+
+\clearpage\section*{Differentiation of the expansion}
+
+Define
+\(Q(a)=\mathcal E_0[\mathbf{1}_{\rm global\ min}-\mathbf{1}_{\rm nonglobal}(e^{2R}-1)]\).
+Scale all depths and translations by \(1/a\), use period one, and call the resulting smaller peak height \(r_*\) (so \(R=ar_*\)). The residual process now has rate \(2a\). Take \(A_0\ge2\), set \(\zeta=A_0 z\) with \(|z-1|<\delta<1/2\), and \(\rho=|\zeta|\). Use the ten anchor boxes in v1 \S3 with depth cutoff \(k/(5A_0)\), \(k=1,2,\ldots\), and let \(K\) be the first successful index. On \(K=k\) the anchor inequality is
+\[
+ H(t)\le k/(5A_0)-(|v|+|t|)/4
+\]
+for any optimising translation. Thus every nonnegative score requires \(|v|+|t|\le4k/(5A_0)\), and the entire nonnegative part of the profile, including where it is zero, is determined up to depth \(2k/A_0\). Indeed later constraints there exceed \(k/(5A_0)\). Only this part is used to decide the global-minimum event and, otherwise, both arcs and their maxima. Define each \(K=k\) summand by the Poisson series up to depth \(2k/A_0\), replacing \(a\) by \(\zeta\) also in the exponential \(e^{2\zeta r_*}\). Each summand is entire since \(0\le r_*\le3/16\) on the nonglobal event. Taking absolute values in the series compares it with rate \(2\rho\), using \(|e^{2\zeta r_*}-1|\le e^{2\rho r_*}-1\). At rate \(2\rho\) one has \(\Pr(K>k)\le10e^{-(1-\delta)k/100}\). Replacing the intensity in the absolute estimate now costs at most \(e^{4k(|z|-\Re z)}\). By Hölder and the uniform moment bound, the absolute value of the \(k\)-th summand of \(A_0 Q(A_0 z)\) is bounded by
+\[
+ C e^{4k(|z|-\Re z)}
+     (10e^{-(1-\delta)(k-1)/100})^{\eta/(1+\eta)}.
+\]
+This also covers the global event since \(\rho\mathbf{1}_{\rm global\ min}\) has uniformly bounded moments. Take \(A_0\ge2\) and \(\delta>0\) sufficiently small for summability, uniformly in \(A_0\). Thus \(A_0 Q(A_0 z)\) is holomorphic and uniformly bounded there. On the real interval it converges to \(-B/z\) by the expansion already proved. By the normal family theorem and identity theorem, convergence is locally uniform on the disk, including all derivatives by Cauchy's formula.
+
+For \(I_{A_0z}\), write it as \(2z\int_0^{A_0/2}e^{-2zw+2zw^2/A_0}\,dw\). The Taylor bound above applies uniformly on compact subsets of this disk by using the integral remainder with \(\Re z>0\). Cauchy's formula again gives all differentiated estimates. Combining with \(P=I_a(L+Q(a)/a)\) finishes the argument.
+\section*{Strict bounds and decrease near the disk}
+
+\textbf{Theorem 2.} Write
+\[
+ \ell(t)=d(t)(1-d(t)),\quad d(t)=\operatorname{dist}(t,\mathbb Z),
+ \qquad A(a)=\int_0^1 e^{-2a\ell(t)}\,dt.
+\]
+Then
+\[
+ \tfrac12 A(a)<P(a)<\tfrac12\quad(0<a<\infty),\qquad
+ P'(a)<0\quad(0<a\le57/10).
+\]
+Writing \(\kappa=(45\log2-28)/36\), we also have
+\[
+ -(1/8+\pi/12)a^2\ \le\ P(a)-\tfrac12+\kappa a\ \le\ e^{a/3}a^2/9.
+\]
+In particular the absolute error is at most \(0.4a^2\) for \(0\le a\le1\). These are bounds on the limiting curve.
+
+\section*{A planar reference problem}
+
+The original process has rate-two Poisson depths \(z_i\), independent uniform directions \(u_i\), and independent uniform phases \(x_i\in[-1/2,1/2)\). Put \(y_i=x_i+1/2\) modulo one. Its heights at translation \(v\) and phase \(t\) are
+\[
+ z_i-a x_i^2+u_i\cdot v+a/4-a\ell(y_i-t).
+\]
+Use the planar optimiser for the first three terms as a reference. In the resulting rooted model take three depth-zero contacts with directions weighted by \(D\mathbf{1}_U\) relative to independent uniform directions, where \(D=|\det(u_2-u_1,u_3-u_1)|\) and \(U\) denotes strict enclosure of zero. Give these contacts independent uniform phases \(y_i\). Add an independent Poisson process of rate \(2a\) on positive depths \(r_i\), with independent uniform marks. Define
+\[
+ C_a(t)=\min_b\max_i[\ell(y_i-t)-u_i\cdot b-r_i],\qquad W_a=\min_t C_a(t) .
+\]
+At \(a=0\) use only the three contacts. All quantities lie in \([0,1/4]\) by testing zero translation and averaging against the positive balancing weights \(\lambda_i\) of the three contacts. Those contacts bound relevant translations, so only finitely many points matter. Coupling by adding residual points makes \(W_a\) nondecreasing in \(a\).
+
+The reference identity is
+\[
+ P(a)=\frac{A(a)}2\mathbb E e^{2a(1/6-W_a)},\qquad
+ \mathbb E e^{2a(1/6-C_a(t))}=1\quad\text{for each prescribed phase }t.
+ \tag{1}
+\]
+Here are the details. Assume \(a>0\). Use the planar insertion calculation of v1 \S8 for the optimiser \((v,s)\) of \(\min_i(z_i-a x_i^2+u_i\cdot v)\), with three contacts, Jacobian \(D\) and factor \(2^3/3!\). Bounded offsets preserve finite determination and general position. At a proposed root the lower graph is \(h=s-u\cdot v+a x^2\). Use residual depths \(r=(z-h)/a\). The original void factor is \(e^{-2\int h_+}\) and the residual starts at \((-h)_+/a\). Extend the residual to all positive depths. A point in the added strip has negative original depth, impossible on a fit because the original depth gain is at most \(|v'|+a\ell(t)\) at any proposed copy \((v',t)\). Thus the missing-strip probability is absorbed by replacing the void factor by \(e^{-2\int h}=e^{-2s-a/6}\). Contact restrictions \(h_i\ge0\) disappear for the same reason.
+
+At a winning rooted pair \((b,T)\) the original score is \(s+a/4-aW_a\) and the translation is \(v+ab\). Integrating the new void factor over \(s+a/4-aW_a>|v+ab|+a\ell(T)\) and all \(v\) gives \((\pi/4)e^{2a(1/6-W_a)-2a\ell(T)}\). The mean of \(D\mathbf{1}_U\) before weighting is \(3/(2\pi)\) by the disk calculation. Common phase shifts make \(T\) uniform independently of \(W_a\). In case of ties take the first winning phase after an independent uniform origin, which agrees with the original almost surely unique choice. This proves the first identity. If the original phase is fixed at \(t\), the same calculation gives \(\tfrac12 e^{-2a\ell(t)}\mathbb E e^{2a(1/6-C_a(t))}\). Direct planar insertion at that phase gives \(\tfrac12e^{-2a\ell(t)}\), since the phase offset has mean zero, and on a fit the whole lower graph is positive. This proves the second.
+
+Almost surely the profile is nonconstant. It is piecewise strictly concave quadratic between finitely many breaks by the planar triple representation in v1. If \(t\ne T\) on the circle,
+\[
+ 0\le C_a(t)-W_a<\ell(t-T).
+\]
+Indeed choose any active surrounding triple at the comparison phase, average its three constraints with the balancing weights and compare them at the winning phase. Each phase difference is at most \(\ell(t-T)\), and equality is possible at only one mark, whereas the three phases are distinct. Consequently
+\[
+ A(a)e^{2a(1/6-W_a)}<\int_0^1e^{2a(1/6-C_a(t))}dt< e^{2a(1/6-W_a)}.
+\]
+Taking expectations gives both strict global bounds by (1).
+
+\section*{Error at zero}
+
+Without residual points the optimum at fixed phase equals the balancing average. Its minimum \(W_0\) is at one of the three phases and \(\mathbb E W_0=\kappa\) by v1 \S8. At such a phase the simultaneous three-contact translation \(b_0\) satisfies \(|b_0|\le 1/D\) by subtracting the first equation from the other two, since the offsets differ by at most \(1/4\) and direction differences have length at most two. If the residual has no depth below \(1/4+|b_0|\), this optimum survives. Under the weighted law \(\mathbb E[1/D]=(1/4)/(3/(2\pi))=\pi/6\). Therefore
+\[
+ 0\le\mathbb E(W_a-W_0)\le\tfrac14\,2a(1/4+\pi/6).
+\]
+For independent uniform \(T'\), put \(X=1/6-W_a-\ell(T')\in[-1/3,1/6]\). Then \(P(a)=\tfrac12\mathbb E e^{2aX}\). Since \(\mathbb E\ell(T')=1/6\), the stated two-sided error follows from \(0\le e^x-1-x\le x^2 e^{\max(0,x)}/2\).
+
+\section*{Derivative bound}
+
+Set \(m(a)=1/6-\int_0^1\ell(t)e^{-2a\ell(t)}dt/A(a)\). Its derivative is twice the tilted variance. In the forward difference of (1), replacing \(W_{a+h}\) by \(W_a\) is an upper bound for \(h>0\). Since \(P\) is differentiable at positive arguments by v1, this comparison gives
+\[
+ P'(a)\le A(a)e^{a/3}\mathbb E[(m(a)-W_a)e^{-2aW_a}].
+\]
+It suffices to show
+\[
+ \mathbb E[(W_a-m(a))e^{-2a W_a}]>0 .
+\]
+For \(a\le57/10\), \(m(a)\le m(57/10)<m=7/100\), verified below. Increase the subtracted constant to \(m\), multiply by \(e^{2am}\), and use that \(x e^{-2a x}\) is nonincreasing in \(a\) for every real \(x\). Thus it suffices to prove \(\mathbb E g(W_a)>0\) with
+\[
+ g(x)=(x-m)e^{-cx},\qquad c=57/5.
+\]
+Write \(s_i=1-2\lambda_i\). These are positive and sum to one as in v1 \S8. For \(\{i,j,k\}=\{1,2,3\}\), put \(B_i=\ell(y_j-y_k)/2\). Since \(\ell\) obeys the triangle inequality on the circle (it is the maximum increment of \(d^2\) under a shift), multiplying the three pairwise bounds by $s_i/2$ gives coefficient $(1-s_j)/2=\lambda_j$ on the $j$th phase cost. Hence
+\[
+ W_a\ge W_0\ge K:=\sum_i s_i B_i,\qquad
+ \mathbb E K=1/12,\qquad \mathbb E K^2=(\log2)/90.
+\]
+Indeed the \(B_i\) are pairwise independent with mean \(1/12\) and variance \(1/720\), independently of the directions. For the angular average use v1 \S8, with \(x+y+z=\pi/2\), density proportional to \(C=\cos x\cos y\cos z\), \(\int C=3\pi/16\), and \(s_1=\tan y\tan z\) and cyclic variants. Then
+\[
+ \int Cs_1s_2=\tfrac12\int_0^{\pi/2}
+ \left(\sin^2 z-(\pi/2-z)\sin^3 z/\cos z\right)dz
+ =3\pi/16-(\pi/4)\log2 .
+\]
+The inner convolution is \(\int_0^b\sin x\sin(b-x)dx=(\sin b-b\cos b)/2\). The remaining integrals are in v1 \S8. Hence \(\mathbb E\sum s_i^2=8\log2-5\), giving the second moment.
+
+Let \(p(x)=-m+u x-v x^2\) interpolate \(g\) at zero and match its value and derivative at \(t=9/100\). Since \(g'''(x)=c^2e^{-cx}[3-c(x-m)]>0\) on \([0,1/4]\), the Hermite remainder has sign \(x(x-t)^2\), so \(p\le g\). The bounds below give
+\[
+ \max p=-m+u^2/(4v)<g(1/4),\qquad
+ \mathbb E p(K)=-m+u/12-v(\log2)/90>0.
+\]
+As \(g\) has just one interior maximum, \(g(W_a)\ge\min(g(K),g(1/4))\ge p(K)\). This proves strict decrease on the stated interval.
+
+\section*{Rational checks}
+
+For \(M_j=(j!)^2/(2j+1)!=\int_0^1\ell(t)^jdt\), the lower and upper Taylor bounds at odd and even degrees give
+\[
+ \sum_{k=0}^{15}\frac{(-c)^kM_{k+1}}{k!}
+ -\frac{29}{300}\sum_{k=0}^{16}\frac{(-c)^k M_k}{k!}>0,
+\]
+which gives the bound on \(m(57/10)\). Use \(v=(m+g(t)-tg'(t))/t^2\) and \(u=g'(t)+2vt\). The degree 11 and 12 Taylor bounds for \(e^{-ct}\) give \(1.4381<u<1.4382\) and \(6.4524<v<6.4525\). Use degree 15 for a lower bound on \(e^{-c/4}\), and \(\log2<0.69315\) from the first five terms of the series for \(2\operatorname{arctanh}(1/3)\) with geometric tail. These rational comparisons are reproduced by \texttt{python3 -B verify\_small.py} with exact fractions.
+
+\par\medskip
+{\small\color{slate}\textit{Provenance.} This supplement is AI-generated.
+OpenAI Codex developed the arguments and performed the checks.
+The byline records contributor credit. The probability proofs are written
+arguments. The repository documents the scope of the separate Lean checks.
+There has been no external peer review.\par}
+\end{document}
