@@ -2,7 +2,7 @@
 
 Mack Grenfell · 16 December 2026
 
-[Preprint](paper/main.pdf) · [LaTeX](paper/main.tex) · [Simulation](checks/crossover.cpp) · [Numerical results](checks/estimates.txt)
+[Preprint](paper/main.pdf) · [LaTeX](paper/main.tex) · [Simulation](checks/crossover.cpp) · [Numerical results](checks/estimates.txt) · [Citation](#citation)
 
 Choose points uniformly in a regular polygon. Translate, rotate and scale another copy of that polygon until it just encloses the points. What is the chance that a smallest copy fits inside the original polygon?
 
@@ -49,3 +49,15 @@ For the manuscript run pdfLaTeX three times on `paper/main.tex` from inside `pap
 ## Provenance
 
 This preprint is primarily AI-generated. OpenAI Codex developed the arguments, manuscript and software. Separate Codex sessions reviewed the proofs and checked the calculations. These are written proofs supported by numerical tests. The paper has no formal proof certificate and has not undergone external peer review.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *When does a regular polygon behave like a disk?* Preprint, 2026. [hexagon:2612.03154v1](https://hexagonmath.org/2612.03154v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[GitHub v1](https://github.com/macklpgr/polygon-disk-transition/releases/tag/v1) · [Source and checks at `16398899880e`](https://github.com/macklpgr/polygon-disk-transition/tree/16398899880e17709140b532d7a563b114a791cf) · [Original release PDF](https://github.com/macklpgr/polygon-disk-transition/releases/download/v1/polygon-disk-transition.pdf)
+
+SHA-256 of the release PDF
+
+`3dd2e63c2105a8c17c9d314a48c33a6353caeb94fbcd0bfe15d0eb9ea75a76da`
